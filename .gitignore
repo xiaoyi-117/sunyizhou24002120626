@@ -1,0 +1,17 @@
+# 依赖目录（体积大，避免入库）
+node_modules/
+
+# 环境变量文件（含数据库密码、API Key）
+.env
+.env.local
+
+# 编辑器 / 工具缓存
+.trae/
+.trae-html-share-packages/
+
+# 第三方参考库（Swiper 官方示例，非课程页面）
+swiper/
+
+# 系统生成文件
+.DS_Store
+Thumbs.db

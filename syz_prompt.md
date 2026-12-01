@@ -248,4 +248,80 @@
 
 > 现在把这个新建的页面发布在GitHub上
 
+## 2026-11-25 15:15:51
+- 使用模型：DeepSeek-V4.1-Flash
+- 提示词内容：
+
+> 这个发布完的网址是什么
+
+## 2026-11-27 14:47:15
+- 使用模型：DeepSeek-V4.1-Flash
+- 提示词内容：
+
+> 诗词网页为什么我打不开了
+
+## 2026-12-01 16:00:44
+- 使用模型：DeepSeek-V4.1-Flash
+- 提示词内容：
+
+> 现在把每一个网页都超衔接在index上
+
+## 2026-12-01 16:06:40
+- 使用模型：DeepSeek-V4.1-Flash
+- 提示词内容：
+
+> 好的，提交发布到 GitHub
+
+## 2026-11-27 14:19:34
+- 使用模型：DeepSeek-V4.1-Flash
+- 提示词内容：
+
+> 帮我安装 supabase 的 MCP，把配置写进项目根目录的 .trae/mcp.json：
+> ```
+> {
+>   "mcpServers": {
+>     "supabase": {
+>       "type": "http",
+>       "url": "https://mcp.supabase.com/mcp?project_ref=xdsoedcthppbnhehkdks&read_only=true&features=docs%2Caccount%2Cdatabase%2Cdebugging%2Cdevelopment%2Cfunctions%2Cbranching%2Cfeedback%2Cnotebooks"
+>     }
+>   }
+> }
+> ```
+
+> 应该追加到syz
+
+## 2026-11-27 14:24:11
+- 使用模型：DeepSeek-V4.1-Flash
+- 提示词内容：
+
+> 用 supabase 帮我建一个美团的数据库：
+> 1. 建 3 张表，字段和类型你定，表名用英文小写
+> 2. 给每张表开启 RLS，并加一条"允许匿名读取"的策略，写入只允许 service_role
+> 3. 每张表插入 8 条中文模拟数据（贴合作业主题）
+> 4. 建完把表结构、字段说明和对应的 REST 接口路径整理给我，前端要用
+
+## 2026-11-27 14:29:41
+- 使用模型：DeepSeek-V4.1-Flash
+- 提示词内容：
+
+> 好的，按照这个方案开始开发
+
+## 2026-11-27 14:32:53
+- 使用模型：DeepSeek-V4.1-Flash
+- 提示词内容：
+
+> 好了（已完成 MCP 重载与授权，继续建表）
+
+## 2026-11-27 14:33:18
+- 使用模型：DeepSeek-V4.1-Flash
+- 提示词内容：
+
+> 需要（继续做调用 Supabase 接口的美团风格前端页面）
+
+## 2026-11-27 14:36:16
+- 使用模型：DeepSeek-V4.1-Flash
+- 提示词内容：
+
+> 帮我运行起来
+
 

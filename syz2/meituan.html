@@ -1,0 +1,648 @@
+<!DOCTYPE html>
+<!-- 作者：孙溢周 24002120626 | 建立时间：2026-11-27 | 使用大模型：DeepSeek-V4.1-Flash | 功能名称：美团外卖数据展示（Supabase REST 接口） -->
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>美团外卖 · 数据展示</title>
+<style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+        font-family: -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
+        background: #f4f4f5;
+        color: #222;
+        padding-bottom: 40px;
+    }
+
+    .syz_hero {
+        background: linear-gradient(135deg, #ffd100 0%, #ffc300 60%, #ffb300 100%);
+        padding: 26px 20px 60px;
+        position: relative;
+    }
+
+    .syz_hero_inner {
+        max-width: 1080px;
+        margin: 0 auto;
+    }
+
+    .syz_brand {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-size: 24px;
+        font-weight: 800;
+        letter-spacing: 1px;
+        color: #1f1f1f;
+    }
+
+    .syz_brand_mark {
+        width: 36px;
+        height: 36px;
+        border-radius: 10px;
+        background: #1f1f1f;
+        color: #ffd100;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 18px;
+        font-weight: 800;
+    }
+
+    .syz_brand_sub {
+        margin-top: 6px;
+        font-size: 13px;
+        color: #5c4a00;
+        letter-spacing: 1px;
+    }
+
+    .syz_search_bar {
+        margin-top: 22px;
+        display: flex;
+        align-items: center;
+        background: #fff;
+        border-radius: 999px;
+        padding: 6px 8px 6px 20px;
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+        max-width: 620px;
+    }
+
+    .syz_search_bar input {
+        flex: 1;
+        border: none;
+        outline: none;
+        font-size: 15px;
+        background: transparent;
+        color: #222;
+    }
+
+    .syz_search_bar input::placeholder { color: #b4b4b4; }
+
+    .syz_search_btn {
+        border: none;
+        background: #1f1f1f;
+        color: #ffd100;
+        font-size: 14px;
+        font-weight: 700;
+        padding: 10px 22px;
+        border-radius: 999px;
+        cursor: pointer;
+        transition: transform 0.2s, opacity 0.2s;
+    }
+
+    .syz_search_btn:hover { transform: translateY(-1px); opacity: 0.9; }
+
+    .syz_container {
+        max-width: 1080px;
+        margin: -36px auto 0;
+        padding: 0 20px;
+    }
+
+    .syz_stats {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 14px;
+        background: #fff;
+        border-radius: 18px;
+        padding: 20px 24px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.07);
+    }
+
+    .syz_stat_item { text-align: center; }
+
+    .syz_stat_num {
+        font-size: 26px;
+        font-weight: 800;
+        color: #ff6000;
+        letter-spacing: 0.5px;
+    }
+
+    .syz_stat_label {
+        margin-top: 4px;
+        font-size: 12px;
+        color: #999;
+        letter-spacing: 1px;
+    }
+
+    .syz_section {
+        margin-top: 30px;
+    }
+
+    .syz_section_head {
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        margin-bottom: 14px;
+    }
+
+    .syz_section_title {
+        font-size: 19px;
+        font-weight: 800;
+        letter-spacing: 0.5px;
+    }
+
+    .syz_section_title span {
+        font-size: 12px;
+        font-weight: 400;
+        color: #999;
+        margin-left: 8px;
+        letter-spacing: 1px;
+    }
+
+    .syz_section_note {
+        font-size: 12px;
+        color: #b0b0b0;
+    }
+
+    .syz_chips {
+        display: flex;
+        gap: 10px;
+        flex-wrap: wrap;
+        margin-bottom: 16px;
+    }
+
+    .syz_chip {
+        border: 1px solid #e6e6e6;
+        background: #fff;
+        color: #555;
+        font-size: 13px;
+        padding: 7px 16px;
+        border-radius: 999px;
+        cursor: pointer;
+        transition: all 0.2s;
+    }
+
+    .syz_chip:hover { border-color: #ffd100; color: #a67c00; }
+
+    .syz_chip.syz_active {
+        background: #1f1f1f;
+        border-color: #1f1f1f;
+        color: #ffd100;
+        font-weight: 700;
+    }
+
+    .syz_grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+        gap: 16px;
+    }
+
+    .syz_merchant {
+        background: #fff;
+        border-radius: 16px;
+        padding: 18px;
+        box-shadow: 0 4px 16px rgba(0, 0, 0, 0.05);
+        transition: transform 0.25s, box-shadow 0.25s;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .syz_merchant:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 12px 26px rgba(0, 0, 0, 0.1);
+    }
+
+    .syz_merchant_top {
+        display: flex;
+        gap: 12px;
+        align-items: center;
+    }
+
+    .syz_avatar {
+        width: 46px;
+        height: 46px;
+        border-radius: 12px;
+        background: linear-gradient(135deg, #fff3bf, #ffd100);
+        color: #7a5b00;
+        font-size: 18px;
+        font-weight: 800;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+    }
+
+    .syz_merchant_name {
+        font-size: 16px;
+        font-weight: 700;
+        line-height: 1.3;
+    }
+
+    .syz_merchant_cat {
+        margin-top: 4px;
+        font-size: 12px;
+        color: #999;
+    }
+
+    .syz_merchant_meta {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px 14px;
+        font-size: 12px;
+        color: #777;
+    }
+
+    .syz_rate { color: #ff6000; font-weight: 700; }
+
+    .syz_merchant_addr {
+        font-size: 12px;
+        color: #aaa;
+        border-top: 1px dashed #eee;
+        padding-top: 10px;
+        margin-top: auto;
+        line-height: 1.5;
+    }
+
+    .syz_products {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+        gap: 16px;
+    }
+
+    .syz_product {
+        background: #fff;
+        border-radius: 16px;
+        padding: 18px;
+        box-shadow: 0 4px 16px rgba(0, 0, 0, 0.05);
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        transition: transform 0.25s;
+    }
+
+    .syz_product:hover { transform: translateY(-3px); }
+
+    .syz_product_name {
+        font-size: 15px;
+        font-weight: 700;
+        line-height: 1.4;
+    }
+
+    .syz_product_shop {
+        font-size: 12px;
+        color: #999;
+    }
+
+    .syz_price_row {
+        display: flex;
+        align-items: baseline;
+        gap: 8px;
+        margin-top: auto;
+    }
+
+    .syz_price {
+        color: #ff6000;
+        font-size: 20px;
+        font-weight: 800;
+    }
+
+    .syz_price::before { content: "¥"; font-size: 13px; margin-right: 1px; }
+
+    .syz_price_old {
+        font-size: 12px;
+        color: #bbb;
+        text-decoration: line-through;
+    }
+
+    .syz_sales {
+        margin-left: auto;
+        font-size: 12px;
+        color: #999;
+    }
+
+    .syz_orders {
+        background: #fff;
+        border-radius: 16px;
+        overflow: hidden;
+        box-shadow: 0 4px 16px rgba(0, 0, 0, 0.05);
+    }
+
+    .syz_order {
+        display: grid;
+        grid-template-columns: 1.2fr 1fr 0.8fr 0.9fr;
+        gap: 12px;
+        align-items: center;
+        padding: 16px 20px;
+        border-bottom: 1px solid #f2f2f2;
+        font-size: 13px;
+    }
+
+    .syz_order:last-child { border-bottom: none; }
+
+    .syz_order_no {
+        font-weight: 700;
+        letter-spacing: 0.4px;
+    }
+
+    .syz_order_shop { color: #666; }
+
+    .syz_order_amount {
+        color: #ff6000;
+        font-weight: 800;
+        text-align: right;
+    }
+
+    .syz_pill {
+        display: inline-block;
+        font-size: 12px;
+        padding: 4px 12px;
+        border-radius: 999px;
+        justify-self: start;
+        font-weight: 600;
+    }
+
+    .syz_pill_done { background: #eef7ee; color: #3a9b47; }
+    .syz_pill_sending { background: #fff4e5; color: #d97b00; }
+    .syz_pill_wait { background: #eef3ff; color: #3f6ad8; }
+    .syz_pill_pay { background: #f4f4f5; color: #888; }
+
+    .syz_state {
+        background: #fff;
+        border-radius: 16px;
+        padding: 40px 20px;
+        text-align: center;
+        color: #999;
+        font-size: 14px;
+        grid-column: 1 / -1;
+    }
+
+    .syz_state_err { color: #d94b4b; }
+
+    .syz_footer {
+        max-width: 1080px;
+        margin: 34px auto 0;
+        padding: 0 20px;
+        text-align: center;
+        font-size: 12px;
+        color: #b5b5b5;
+        line-height: 1.9;
+    }
+
+    @media (max-width: 640px) {
+        .syz_stats { grid-template-columns: repeat(3, 1fr); padding: 16px 10px; }
+        .syz_stat_num { font-size: 20px; }
+        .syz_grid, .syz_products { grid-template-columns: 1fr; }
+        .syz_order {
+            grid-template-columns: 1fr auto;
+            grid-template-areas: "no pill" "shop amount";
+        }
+        .syz_order_no { grid-area: no; }
+        .syz_pill { grid-area: pill; justify-self: end; }
+        .syz_order_shop { grid-area: shop; }
+        .syz_order_amount { grid-area: amount; }
+        .syz_brand { font-size: 20px; }
+    }
+</style>
+</head>
+<body>
+    <header class="syz_hero">
+        <div class="syz_hero_inner">
+            <div class="syz_brand">
+                <div class="syz_brand_mark">团</div>
+                美团外卖
+            </div>
+            <p class="syz_brand_sub">数据来自 Supabase 数据库 · 匿名只读接口</p>
+            <div class="syz_search_bar">
+                <input type="text" id="syz_search_input" placeholder="搜索店铺名称、品类或城市">
+                <button class="syz_search_btn" id="syz_search_btn">搜索</button>
+            </div>
+        </div>
+    </header>
+
+    <main class="syz_container">
+        <section class="syz_stats">
+            <div class="syz_stat_item">
+                <div class="syz_stat_num" id="syz_stat_merchants">--</div>
+                <div class="syz_stat_label">入驻商家</div>
+            </div>
+            <div class="syz_stat_item">
+                <div class="syz_stat_num" id="syz_stat_products">--</div>
+                <div class="syz_stat_label">在售套餐</div>
+            </div>
+            <div class="syz_stat_item">
+                <div class="syz_stat_num" id="syz_stat_orders">--</div>
+                <div class="syz_stat_label">平台订单</div>
+            </div>
+        </section>
+
+        <section class="syz_section">
+            <div class="syz_section_head">
+                <h2 class="syz_section_title">附近商家<span>按评分排序</span></h2>
+                <span class="syz_section_note" id="syz_merchant_note">共 0 家</span>
+            </div>
+            <div class="syz_chips" id="syz_chips"></div>
+            <div class="syz_grid" id="syz_merchant_list">
+                <div class="syz_state">正在加载商家数据…</div>
+            </div>
+        </section>
+
+        <section class="syz_section">
+            <div class="syz_section_head">
+                <h2 class="syz_section_title">热门套餐<span>按销量排序</span></h2>
+                <span class="syz_section_note">现价 / 原价 / 已售</span>
+            </div>
+            <div class="syz_products" id="syz_product_list">
+                <div class="syz_state">正在加载套餐数据…</div>
+            </div>
+        </section>
+
+        <section class="syz_section">
+            <div class="syz_section_head">
+                <h2 class="syz_section_title">最新订单<span>按下单时间倒序</span></h2>
+                <span class="syz_section_note">状态实时来自数据库</span>
+            </div>
+            <div class="syz_orders" id="syz_order_list">
+                <div class="syz_state">正在加载订单数据…</div>
+            </div>
+        </section>
+
+        <p class="syz_footer">
+            孙溢周 24002120626 · 高级网页设计作业<br>
+            数据表：merchants / products / orders（Supabase Postgres，已开启 RLS，匿名仅可读）
+        </p>
+    </main>
+
+<script>
+    // ===== Supabase 配置 =====
+    const syz_SUPABASE_URL = 'https://xdsoedcthppbnhehkdks.supabase.co/rest/v1';
+    const syz_SUPABASE_KEY = 'sb_publishable_nhZNyNlslkx-e8wNLugIUQ_xVu5oYG8';
+
+    // 全局状态
+    let syz_merchants = [];
+    let syz_products = [];
+    let syz_orders = [];
+    let syz_activeCategory = '全部';
+
+    // 统一请求封装：带上 apikey 与 Bearer
+    async function syz_fetch(syz_path) {
+        const syz_res = await fetch(syz_SUPABASE_URL + syz_path, {
+            headers: {
+                'apikey': syz_SUPABASE_KEY,
+                'Authorization': 'Bearer ' + syz_SUPABASE_KEY
+            }
+        });
+        if (!syz_res.ok) {
+            throw new Error('接口请求失败：' + syz_res.status);
+        }
+        return await syz_res.json();
+    }
+
+    // 转义，避免数据里的特殊字符破坏结构
+    function syz_escape(syz_text) {
+        return String(syz_text == null ? '' : syz_text)
+            .replace(/&/g, '&amp;')
+            .replace(/</g, '&lt;')
+            .replace(/>/g, '&gt;')
+            .replace(/"/g, '&quot;');
+    }
+
+    // 渲染商家卡片列表
+    function syz_renderMerchants() {
+        const syz_box = document.getElementById('syz_merchant_list');
+        const syz_keyword = document.getElementById('syz_search_input').value.trim();
+
+        const syz_list = syz_merchants.filter(function (syz_item) {
+            const syz_matchCategory = syz_activeCategory === '全部' || syz_item.category === syz_activeCategory;
+            const syz_haystack = (syz_item.name + syz_item.category + syz_item.city).toLowerCase();
+            const syz_matchKeyword = !syz_keyword || syz_haystack.indexOf(syz_keyword.toLowerCase()) > -1;
+            return syz_matchCategory && syz_matchKeyword;
+        });
+
+        document.getElementById('syz_merchant_note').textContent = '共 ' + syz_list.length + ' 家';
+
+        if (!syz_list.length) {
+            syz_box.innerHTML = '<div class="syz_state">没有匹配的商家，换个关键词试试</div>';
+            return;
+        }
+
+        syz_box.innerHTML = syz_list.map(function (syz_item) {
+            return '<article class="syz_merchant">' +
+                '<div class="syz_merchant_top">' +
+                    '<div class="syz_avatar">' + syz_escape(syz_item.name.charAt(0)) + '</div>' +
+                    '<div>' +
+                        '<h3 class="syz_merchant_name">' + syz_escape(syz_item.name) + '</h3>' +
+                        '<p class="syz_merchant_cat">' + syz_escape(syz_item.category) + ' · ' + syz_escape(syz_item.city) + '</p>' +
+                    '</div>' +
+                '</div>' +
+                '<div class="syz_merchant_meta">' +
+                    '<span class="syz_rate">★ ' + Number(syz_item.rating).toFixed(1) + '</span>' +
+                    '<span>月售 ' + syz_item.monthly_sales + '</span>' +
+                    '<span>配送费 ¥' + Number(syz_item.delivery_fee).toFixed(2) + '</span>' +
+                '</div>' +
+                '<p class="syz_merchant_addr">' + syz_escape(syz_item.address || '地址待补充') + '</p>' +
+            '</article>';
+        }).join('');
+    }
+
+    // 渲染品类筛选按钮
+    function syz_renderChips() {
+        const syz_box = document.getElementById('syz_chips');
+        const syz_categories = ['全部'].concat(
+            syz_merchants.map(function (syz_item) { return syz_item.category; })
+                .filter(function (syz_value, syz_index, syz_arr) { return syz_arr.indexOf(syz_value) === syz_index; })
+        );
+
+        syz_box.innerHTML = syz_categories.map(function (syz_cat) {
+            const syz_class = syz_cat === syz_activeCategory ? 'syz_chip syz_active' : 'syz_chip';
+            return '<button type="button" class="' + syz_class + '" data-syz-cat="' + syz_escape(syz_cat) + '">' + syz_escape(syz_cat) + '</button>';
+        }).join('');
+    }
+
+    // 渲染套餐
+    function syz_renderProducts() {
+        const syz_box = document.getElementById('syz_product_list');
+        if (!syz_products.length) {
+            syz_box.innerHTML = '<div class="syz_state">暂无套餐数据</div>';
+            return;
+        }
+
+        syz_box.innerHTML = syz_products.map(function (syz_item) {
+            const syz_shop = syz_item.merchants ? syz_item.merchants.name : '未知商家';
+            const syz_old = syz_item.original_price
+                ? '<span class="syz_price_old">¥' + Number(syz_item.original_price).toFixed(2) + '</span>'
+                : '';
+            return '<article class="syz_product">' +
+                '<h3 class="syz_product_name">' + syz_escape(syz_item.name) + '</h3>' +
+                '<p class="syz_product_shop">' + syz_escape(syz_shop) + '</p>' +
+                '<div class="syz_price_row">' +
+                    '<span class="syz_price">' + Number(syz_item.price).toFixed(2) + '</span>' +
+                    syz_old +
+                    '<span class="syz_sales">已售 ' + syz_item.sales + '</span>' +
+                '</div>' +
+            '</article>';
+        }).join('');
+    }
+
+    // 订单状态对应的样式
+    function syz_pillClass(syz_status) {
+        if (syz_status === '已完成') return 'syz_pill syz_pill_done';
+        if (syz_status === '配送中') return 'syz_pill syz_pill_sending';
+        if (syz_status === '待配送') return 'syz_pill syz_pill_wait';
+        return 'syz_pill syz_pill_pay';
+    }
+
+    // 渲染订单
+    function syz_renderOrders() {
+        const syz_box = document.getElementById('syz_order_list');
+        if (!syz_orders.length) {
+            syz_box.innerHTML = '<div class="syz_state">暂无订单数据</div>';
+            return;
+        }
+
+        syz_box.innerHTML = syz_orders.map(function (syz_item) {
+            const syz_shop = syz_item.merchants ? syz_item.merchants.name : '未知商家';
+            return '<div class="syz_order">' +
+                '<span class="syz_order_no">' + syz_escape(syz_item.order_no) + '</span>' +
+                '<span class="syz_order_shop">' + syz_escape(syz_shop) + ' · ' + syz_escape(syz_item.customer_name) + '</span>' +
+                '<span class="' + syz_pillClass(syz_item.status) + '">' + syz_escape(syz_item.status) + '</span>' +
+                '<span class="syz_order_amount">¥' + Number(syz_item.total_amount).toFixed(2) + '</span>' +
+            '</div>';
+        }).join('');
+    }
+
+    // 初始化：并发拉取三张表
+    async function syz_init() {
+        try {
+            const syz_result = await Promise.all([
+                syz_fetch('/merchants?select=*&order=rating.desc'),
+                syz_fetch('/products?select=*,merchants(name)&order=sales.desc'),
+                syz_fetch('/orders?select=*,merchants(name)&order=created_at.desc&limit=10')
+            ]);
+
+            syz_merchants = syz_result[0];
+            syz_products = syz_result[1];
+            syz_orders = syz_result[2];
+
+            document.getElementById('syz_stat_merchants').textContent = syz_merchants.length;
+            document.getElementById('syz_stat_products').textContent = syz_products.length;
+            document.getElementById('syz_stat_orders').textContent = syz_orders.length;
+
+            syz_renderChips();
+            syz_renderMerchants();
+            syz_renderProducts();
+            syz_renderOrders();
+        } catch (syz_err) {
+            const syz_tip = '<div class="syz_state syz_state_err">数据加载失败：' + syz_escape(syz_err.message) + '<br>请检查网络或 Supabase 项目状态</div>';
+            document.getElementById('syz_merchant_list').innerHTML = syz_tip;
+            document.getElementById('syz_product_list').innerHTML = syz_tip;
+            document.getElementById('syz_order_list').innerHTML = syz_tip;
+        }
+    }
+
+    // 事件绑定：搜索 + 品类筛选
+    document.getElementById('syz_search_btn').addEventListener('click', syz_renderMerchants);
+    document.getElementById('syz_search_input').addEventListener('input', syz_renderMerchants);
+
+    document.getElementById('syz_chips').addEventListener('click', function (syz_event) {
+        const syz_target = syz_event.target.closest('[data-syz-cat]');
+        if (!syz_target) return;
+        syz_activeCategory = syz_target.getAttribute('data-syz-cat');
+        syz_renderChips();
+        syz_renderMerchants();
+    });
+
+    syz_init();
+</script>
+</body>
+</html>
