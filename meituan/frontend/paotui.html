@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<!--
+  作者：孙溢周
+  学号：24002120626
+  建立时间：2026-12-01
+  使用大模型：DeepSeek-V4.1-Flash
+  功能名称：美团跑腿（帮送下单、服务入口、优惠活动）
+-->
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>跑腿 · 美团外卖</title>
+    <link rel="stylesheet" href="css/sunyizhou.css">
+</head>
+
+<body class="syz_pt-page">
+    <div class="syz_pt-top">
+        <header class="syz_pt-head">
+            <a class="syz_pt-back syz_back-home" href="index.html" aria-label="返回首页">‹</a>
+            <h1 class="syz_pt-title">跑腿</h1>
+            <span class="syz_pt-loc">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M12 21s6-5.2 6-10a6 6 0 1 0-12 0c0 4.8 6 10 6 10z"></path>
+                    <circle cx="12" cy="11" r="2.2"></circle>
+                </svg>
+                大连市 ›
+            </span>
+        </header>
+
+        <div class="syz_pt-tabs">
+            <button class="syz_pt-tab is_active" type="button">
+                <svg class="syz_pt-tab__rabbit" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
+                    <ellipse cx="7.6" cy="4.6" rx="1.7" ry="4.6" fill="#ffe27a" transform="rotate(-10 7.6 4.6)"></ellipse>
+                    <ellipse cx="16.4" cy="4.6" rx="1.7" ry="4.6" fill="#ffe27a" transform="rotate(10 16.4 4.6)"></ellipse>
+                    <circle cx="12" cy="14.6" r="6.4" fill="#ffe98f"></circle>
+                    <circle cx="9.8" cy="13.8" r="1" fill="#5a4200"></circle>
+                    <circle cx="14.2" cy="13.8" r="1" fill="#5a4200"></circle>
+                    <circle cx="12" cy="16.4" r="0.8" fill="#ff9aa8"></circle>
+                </svg>
+                帮取送
+            </button>
+            <button class="syz_pt-tab" type="button">帮我买</button>
+            <button class="syz_pt-tab" type="button">
+                帮个忙
+                <i class="syz_pt-tab__badge">帮取号</i>
+            </button>
+        </div>
+
+        <section class="syz_pt-hero">
+            <div class="syz_pt-hero__text">“随叫随到<br>省时省心”</div>
+            <img class="syz_pt-hero__mascot" src="images/paotui/mascot.png" alt="跑腿骑手">
+        </section>
+
+        <div class="syz_pt-car">
+            <span>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M13 3 6 13h5l-1 8 7-10h-5z"></path>
+                </svg>
+                距离远/物品重，用汽车送
+            </span>
+            <button class="syz_pt-car__btn" id="syz_ptCarOrder" type="button">去下单</button>
+        </div>
+
+        <section class="syz_pt-form">
+            <div class="syz_pt-form__top">
+                <div class="syz_pt-types">
+                    <button class="syz_pt-type is_active" type="button">帮送</button>
+                    <button class="syz_pt-type" type="button">帮取</button>
+                    <button class="syz_pt-type" type="button">1对1急送</button>
+                </div>
+                <div class="syz_pt-vehicles">
+                    <button class="syz_pt-vehicle is_active" type="button">两轮车</button>
+                    <button class="syz_pt-vehicle" type="button">汽车</button>
+                </div>
+            </div>
+
+            <div class="syz_pt-tip">附近有316位骑手，预计1分钟接单</div>
+
+            <div class="syz_pt-addr">
+                <div class="syz_pt-addr__row">
+                    <span class="syz_pt-dot is_pick">取</span>
+                    <div class="syz_pt-addr__body">
+                        <div class="syz_pt-addr__title">太东民宿(大学城店)329</div>
+                        <div class="syz_pt-addr__sub">× 18641533552</div>
+                    </div>
+                    <button class="syz_pt-book" type="button">地址簿</button>
+                </div>
+                <button class="syz_pt-swap" type="button" aria-label="交换地址">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M20 12a8 8 0 1 1-2.4-5.7"></path>
+                        <path d="M20 3.5V8h-4.5"></path>
+                    </svg>
+                </button>
+                <div class="syz_pt-addr__row">
+                    <span class="syz_pt-dot is_recv">收</span>
+                    <div class="syz_pt-addr__input">
+                        <input id="syz_ptAddress" type="text" placeholder="送到哪里？">
+                        <button class="syz_pt-book" type="button">地址簿</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="syz_pt-price-row">
+                <span class="syz_pt-price"><i>¥</i><b>7</b><em>起</em></span>
+                <button class="syz_pt-order" id="syz_ptOrder" type="button">去下单</button>
+            </div>
+            <p class="syz_pt-note">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M4 10v4h3l6 4V6l-6 4z"></path>
+                    <path d="M17 9a4 4 0 0 1 0 6"></path>
+                </svg>
+                请勿配送黄金及现金
+            </p>
+        </section>
+    </div>
+
+    <main class="syz_pt-main">
+        <section class="syz_pt-services">
+            <button class="syz_pt-service" type="button">
+                <span class="syz_pt-service__ic syz_pt-service__ai">AI</span>
+                <span>帮我办事</span>
+                <i class="syz_pt-new">新升级</i>
+            </button>
+            <button class="syz_pt-service" type="button">
+                <span class="syz_pt-service__ic">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M4 8h16v10a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z"></path>
+                        <path d="M4 8V6a2 2 0 0 1 2-2h7a2 2 0 0 1 2 2v2"></path>
+                        <path d="M14 13h3"></path>
+                    </svg>
+                </span>
+                <span>餐厅取号</span>
+            </button>
+            <button class="syz_pt-service" type="button">
+                <span class="syz_pt-service__ic">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M4 11a8 8 0 0 1 16 0"></path>
+                        <path d="M3 11h18"></path>
+                        <path d="M5 11v5a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-5"></path>
+                        <path d="M8 15h8"></path>
+                    </svg>
+                </span>
+                <span>点餐帮取</span>
+            </button>
+            <button class="syz_pt-service" type="button">
+                <span class="syz_pt-service__ic">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M4 7l8-4 8 4v10l-8 4-8-4z"></path>
+                        <path d="M4 7l8 4 8-4M12 11v10"></path>
+                    </svg>
+                </span>
+                <span>帮取快递</span>
+            </button>
+            <button class="syz_pt-service" type="button">
+                <span class="syz_pt-service__ic">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round">
+                        <circle cx="12" cy="12" r="9"></circle>
+                        <circle cx="8.5" cy="12" r="1" fill="currentColor"></circle>
+                        <circle cx="12" cy="12" r="1" fill="currentColor"></circle>
+                        <circle cx="15.5" cy="12" r="1" fill="currentColor"></circle>
+                    </svg>
+                </span>
+                <span>更多服务</span>
+            </button>
+        </section>
+
+        <section class="syz_pt-promos">
+            <a class="syz_pt-promo syz_pt-promo--red" href="coupon.html">
+                <span class="syz_pt-promo__tag">美团跑腿</span>
+                <h3>神券大抢购</h3>
+                <p>下单立减5元</p>
+                <span class="syz_pt-pack">¥</span>
+            </a>
+            <div class="syz_pt-promo">
+                <h3>充值赠券更多</h3>
+                <p>多充多省</p>
+                <button class="syz_pt-recharge" type="button">去充值</button>
+                <span class="syz_pt-envelope"></span>
+            </div>
+            <div class="syz_pt-tipbar" id="syz_ptTip">
+                支持模板快捷下单
+                <button id="syz_ptTipClose" type="button" aria-label="关闭">×</button>
+            </div>
+        </section>
+    </main>
+
+    <nav class="syz_pt-nav">
+        <a class="syz_pt-nav__item is_active" href="paotui.html">
+            <span class="syz_pt-nav__circle">跑腿</span>
+            <span>跑腿</span>
+        </a>
+        <a class="syz_pt-nav__item" href="orders.html">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="5" y="3.5" width="14" height="17" rx="2"></rect>
+                <path d="M9 8h6M9 12h6M9 16h4"></path>
+            </svg>
+            <span>订单</span>
+        </a>
+        <a class="syz_pt-nav__item" href="profile.html">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="8.5" r="3.5"></circle>
+                <path d="M5 20c1.2-3.6 3.8-5.4 7-5.4s5.8 1.8 7 5.4"></path>
+            </svg>
+            <span>我的</span>
+        </a>
+    </nav>
+
+    <script src="js/config.js"></script>
+    <script src="js/common.js"></script>
+    <script src="js/paotui.js"></script>
+</body>
+
+</html>

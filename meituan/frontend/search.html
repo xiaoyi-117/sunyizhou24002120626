@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<!--
+  作者：孙溢周
+  建立时间：2026-12-01
+  使用大模型：DeepSeek-V4.1-Flash
+  功能名称：搜索页（关键词搜索商家与菜品、搜索历史）
+-->
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>搜索 · 美团外卖</title>
+    <link rel="stylesheet" href="css/sunyizhou.css">
+</head>
+
+<body>
+    <header class="syz_header">
+        <a class="syz_header__back" href="index.html">‹</a>
+        <span class="syz_header__title">搜索</span>
+    </header>
+
+    <div class="syz_searchbar">
+        <input id="syz_kw" type="search" placeholder="搜索商家、菜品，如 牛肉面" autocomplete="off">
+        <button id="syz_searchBtn">搜索</button>
+    </div>
+
+    <main class="syz_main">
+        <section id="syz_historyBox">
+            <div class="syz_section-title">
+                搜索历史
+                <small id="syz_historyCount"></small>
+            </div>
+            <div class="syz_history" id="syz_history"></div>
+            <button class="syz_history__clear" id="syz_clearHistory">清空搜索历史</button>
+        </section>
+
+        <section>
+            <div class="syz_section-title">
+                热门搜索
+                <small>点一下直接搜</small>
+            </div>
+            <div class="syz_history" id="syz_hot"></div>
+        </section>
+
+        <section id="syz_resultBox" style="display: none;">
+            <div class="syz_section-title">
+                相关商家
+                <small id="syz_shopCount"></small>
+            </div>
+            <div class="syz_shop-list" id="syz_shopResult"></div>
+
+            <div class="syz_section-title">
+                相关菜品
+                <small id="syz_dishCount"></small>
+            </div>
+            <div class="syz_shop-list" id="syz_dishResult"></div>
+        </section>
+    </main>
+
+    <footer class="syz_footer">
+        <a class="syz_back-home" href="index.html">返回首页</a>
+        <div>美团外卖 · 高级网页设计I 三级项目</div>
+        <div>孙溢周 24002120626</div>
+    </footer>
+
+    <script src="js/config.js"></script>
+    <script src="js/common.js"></script>
+    <script src="js/search.js"></script>
+</body>
+
+</html>

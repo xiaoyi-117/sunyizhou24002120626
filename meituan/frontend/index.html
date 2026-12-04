@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<!--
+  作者：孙溢周
+  建立时间：2026-12-01
+  使用大模型：DeepSeek-V4.1-Flash
+  功能名称：美团外卖首页（双卡轮播 + 金刚区 + 推荐商家）
+-->
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>美团外卖 · 首页</title>
+    <link rel="stylesheet" href="css/sunyizhou.css">
+</head>
+
+<body>
+    <header class="syz_header syz_home-head">
+        <div class="syz_home-head__top">
+            <div class="syz_home-head__tabs">
+                <button class="syz_home-tab is_active" id="syz_homeTab" type="button">首页</button>
+                <i class="syz_home-head__split"></i>
+                <button class="syz_home-tab" id="syz_pickTab" type="button">自取</button>
+            </div>
+            <div class="syz_home-head__right">
+                <a class="syz_home-head__loc" href="profile.html">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M12 21s6-5.2 6-10a6 6 0 1 0-12 0c0 4.8 6 10 6 10z"></path>
+                        <circle cx="12" cy="11" r="2.2"></circle>
+                    </svg>
+                    <span>太东民宿(大学城店)</span>
+                    <i>›</i>
+                </a>
+                <button class="syz_home-head__msg" id="syz_msgBtn" type="button" aria-label="消息">
+                    <svg viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M12 3C6.8 3 3 6.5 3 10.9c0 2.5 1.3 4.7 3.3 6.1v3.4l3.1-1.7c.8.2 1.7.3 2.6.3 5.2 0 9-3.5 9-7.9S17.2 3 12 3z"></path>
+                    </svg>
+                    <b class="syz_home-head__badge">3</b>
+                </button>
+            </div>
+        </div>
+        <a class="syz_search" href="search.html">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="11" cy="11" r="7"></circle>
+                <path d="M20 20l-3.6-3.6"></path>
+            </svg>
+            <span>肯德基宅急送</span>
+            <i class="syz_search__btn">搜索</i>
+        </a>
+    </header>
+
+    <main class="syz_main">
+        <nav class="syz_kingkong" id="syz_kingkong"></nav>
+
+        <section class="syz_sk">
+            <div class="syz_sk__dots" id="syz_skDots"></div>
+            <div class="syz_sk__viewport">
+                <div class="syz_sk__track" id="syz_skTrack"></div>
+            </div>
+        </section>
+
+        <div class="syz_nearby-head">
+            <div class="syz_nearby-tabs">
+                <button class="syz_nearby-tab" type="button" data-key="shop">附近商家</button>
+                <button class="syz_nearby-tab is_active" type="button" data-key="deal">特价外卖<span class="syz_nearby-tab__sub">一键下单</span></button>
+            </div>
+        </div>
+        <div class="syz_deal-list" id="syz_nearbyList">
+            <div class="syz_loading">正在加载商家</div>
+        </div>
+    </main>
+
+    <footer class="syz_footer">
+        <a class="syz_back-home" href="index.html">返回课程首页</a>
+        <nav class="syz_footer-links">
+            <a href="list.html">商家列表</a>
+            <a href="search.html">搜索</a>
+            <a href="goods.html">分类商品</a>
+            <a href="pinhaofan.html">拼好饭</a>
+            <a href="shenqiangshou.html">神抢手</a>
+            <a href="paotui.html">跑腿</a>
+            <a href="ziqu.html">自取</a>
+            <a href="cart.html">购物车</a>
+            <a href="coupon.html">神券</a>
+            <a href="orders.html">订单</a>
+            <a href="profile.html">我的</a>
+            <a href="about.html">关于</a>
+            <a href="login.html">登录</a>
+            <a href="register.html">注册</a>
+            <a href="admin/index.html">商家后台</a>
+        </nav>
+        <div>美团外卖 · 高级网页设计I 三级项目</div>
+        <div>孙溢周 24002120626</div>
+    </footer>
+
+    <button class="syz_cart" id="syz_cart" type="button" aria-label="购物车">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3.2 4.2h2.2l2.3 10.2h9.4l2-7.2H6.5"></path>
+            <circle cx="9.2" cy="18.8" r="1.5"></circle>
+            <circle cx="16.8" cy="18.8" r="1.5"></circle>
+        </svg>
+    </button>
+
+    <nav class="syz_tabbar" id="syz_tabbar"></nav>
+
+    <script src="js/config.js"></script>
+    <script src="js/common.js"></script>
+    <script src="js/index.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<!--
+  作者：孙溢周
+  学号：24002120626
+  建立时间：2026-12-01
+  使用大模型：DeepSeek-V4.1-Flash
+  功能名称：我的订单（订单状态筛选、历史订单、再来一单）
+-->
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>订单 · 美团外卖</title>
+    <link rel="stylesheet" href="css/sunyizhou.css">
+</head>
+
+<body class="syz_od-page">
+    <header class="syz_od-head">
+        <div class="syz_od-bar">
+            <h1 class="syz_od-title">订单</h1>
+            <div class="syz_od-tools">
+                <button id="syz_odSearch" type="button" aria-label="搜索订单">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                        <circle cx="11" cy="11" r="7"></circle>
+                        <path d="M20 20l-3.6-3.6"></path>
+                    </svg>
+                </button>
+                <button id="syz_odMessage" type="button" aria-label="消息">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M4 5.5h16v10H9l-5 4z"></path>
+                        <path d="M8 9.5h8M8 12.5h5"></path>
+                    </svg>
+                    <i class="syz_od-dot"></i>
+                </button>
+            </div>
+        </div>
+        <div class="syz_od-tabs">
+            <button class="syz_od-tab is_active" type="button" data-tab="all">全部订单</button>
+            <button class="syz_od-tab" type="button" data-tab="review">待评价<i class="syz_od-tab__badge" id="syz_odReviewBadge">0</i></button>
+            <button class="syz_od-tab" type="button" data-tab="refund">退款/售后</button>
+        </div>
+    </header>
+
+    <main class="syz_od-main" id="syz_odList"></main>
+
+    <footer class="syz_footer">
+        <a class="syz_back-home" href="index.html">返回首页</a>
+        <div>美团外卖 · 高级网页设计I 三级项目</div>
+    </footer>
+
+    <nav class="syz_tabbar" id="syz_tabbar"></nav>
+
+    <script src="js/config.js"></script>
+    <script src="js/common.js"></script>
+    <script src="js/orders.js"></script>
+</body>
+
+</html>

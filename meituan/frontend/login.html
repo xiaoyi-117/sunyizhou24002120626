@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<!--
+  作者：孙溢周
+  建立时间：2026-12-01
+  使用大模型：DeepSeek-V4.1-Flash
+  功能名称：登录（表单校验 + 图形验证码 + 登录态保存）
+-->
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>登录 · 美团外卖</title>
+    <link rel="stylesheet" href="css/sunyizhou.css">
+</head>
+
+<body>
+    <header class="syz_header">
+        <a class="syz_header__back" href="index.html">‹</a>
+        <span class="syz_header__title">登录</span>
+    </header>
+
+    <main class="syz_auth">
+        <div class="syz_auth__logo">美</div>
+        <h1>欢迎回来</h1>
+        <p class="syz_auth__tip">登录后可下单、查看我的订单</p>
+
+        <form class="syz_auth-card" id="syz_loginForm" novalidate>
+            <div class="syz_field">
+                <label for="syz_email">邮箱</label>
+                <input class="syz_input" id="syz_email" type="email" placeholder="you@example.com" autocomplete="username">
+                <div class="syz_error" id="syz_emailError"></div>
+            </div>
+            <div class="syz_field">
+                <label for="syz_password">密码</label>
+                <input class="syz_input" id="syz_password" type="password" placeholder="请输入密码" autocomplete="current-password">
+                <div class="syz_error" id="syz_passwordError"></div>
+            </div>
+            <div class="syz_field">
+                <label for="syz_captchaInput">图形验证码</label>
+                <div class="syz_captcha-row">
+                    <input class="syz_input" id="syz_captchaInput" type="text" maxlength="4" placeholder="输入右侧 4 位字符">
+                    <canvas class="syz_captcha" id="syz_captcha" width="96" height="46" title="点击换一张"></canvas>
+                </div>
+                <div class="syz_error" id="syz_captchaError"></div>
+            </div>
+            <button class="syz_btn syz_btn--block" type="submit" id="syz_loginBtn">登录</button>
+            <p class="syz_auth__switch">还没有账号？<a href="register.html">去注册</a></p>
+        </form>
+    </main>
+
+    <footer class="syz_footer">
+        <a class="syz_back-home" href="index.html">返回首页</a>
+        <div>美团外卖 · 高级网页设计I 三级项目</div>
+        <div>孙溢周 24002120626</div>
+    </footer>
+
+    <script src="js/config.js"></script>
+    <script src="js/common.js"></script>
+    <script src="js/login.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<!--
+  作者：孙溢周
+  建立时间：2026-12-01
+  使用大模型：DeepSeek-V4.1-Flash
+  功能名称：神券中心（神券天天膨、神券包、优惠券列表与领取）
+-->
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>神券 · 美团外卖</title>
+    <link rel="stylesheet" href="css/sunyizhou.css">
+</head>
+
+<body class="syz_cp-page">
+    <div class="syz_cp-top">
+        <header class="syz_cp-head">
+            <a class="syz_cp-back syz_back-home" href="index.html" aria-label="返回首页">‹</a>
+            <h1 class="syz_cp-title">神券</h1>
+            <span class="syz_cp-count">共7张券 ›</span>
+            <button class="syz_cp-more" type="button" aria-label="更多">···</button>
+        </header>
+
+        <section class="syz_cp-panel">
+            <div class="syz_cp-panel__head">
+                <b>神券天天膨</b>
+                <span>规则 ›</span>
+            </div>
+            <div class="syz_cp-cards">
+                <div class="syz_cp-mini syz_cp-mini--base">
+                    <b>神券</b>
+                    <span>用一张</span>
+                    <i class="syz_cp-mini__arrow"></i>
+                </div>
+                <div class="syz_cp-mini">
+                    <i class="syz_cp-mini__tag">外卖餐饮券</i>
+                    <b class="syz_cp-mini__price">¥<em>?</em></b>
+                    <span>门槛随机</span>
+                </div>
+                <div class="syz_cp-mini">
+                    <i class="syz_cp-mini__tag">外卖餐饮券</i>
+                    <b class="syz_cp-mini__price">¥<em>20</em><sup>最高</sup></b>
+                    <span>门槛随机</span>
+                </div>
+                <div class="syz_cp-mini syz_cp-mini--gift">
+                    <i class="syz_cp-gift">大额券</i>
+                    <span>惊喜好礼</span>
+                </div>
+            </div>
+            <button class="syz_cp-buy" id="syz_cpBuy" type="button">1.8元购买神券包膨12次<i>新客专享</i></button>
+        </section>
+    </div>
+
+    <section class="syz_cp-packs">
+        <div class="syz_cp-packs__head">
+            <div class="syz_cp-packs__title">
+                <b>神券包</b>
+                <svg class="syz_cp-packs__icon" viewBox="0 0 24 24" aria-hidden="true">
+                    <circle cx="12" cy="12" r="12" fill="#ffe8a8"></circle>
+                    <ellipse cx="8.6" cy="7.4" rx="1.5" ry="3.2" fill="#f7c94b" transform="rotate(-12 8.6 7.4)"></ellipse>
+                    <ellipse cx="15.4" cy="7.4" rx="1.5" ry="3.2" fill="#f7c94b" transform="rotate(12 15.4 7.4)"></ellipse>
+                    <circle cx="12" cy="14" r="5" fill="#ffe08a"></circle>
+                    <circle cx="10" cy="13.4" r="0.9" fill="#7a5a00"></circle>
+                    <circle cx="14" cy="13.4" r="0.9" fill="#7a5a00"></circle>
+                </svg>
+                <svg class="syz_cp-packs__icon" viewBox="0 0 24 24" aria-hidden="true">
+                    <circle cx="12" cy="12" r="12" fill="#7fd08a"></circle>
+                    <path d="M6.5 10.5h11v7h-11z" fill="#fff"></path>
+                    <path d="M6 7.5h12v3H6z" fill="#e8f8ea"></path>
+                    <path d="M12 7.5V17.5" stroke="#7fd08a" stroke-width="1.4"></path>
+                </svg>
+                <span>31天内有效 ｜ 膨胀后门槛随机</span>
+                <span class="syz_cp-info">ⓘ</span>
+                <span class="syz_cp-agree">相关协议</span>
+            </div>
+            <button class="syz_cp-toggle" id="syz_cpToggle" type="button">收起 ⌃</button>
+        </div>
+
+        <div class="syz_cp-grid" id="syz_cpGrid">
+            <div class="syz_cp-pack">
+                <div class="syz_cp-pack__top">
+                    <b><strong>5</strong><em>元</em> × 12<em>张</em></b>
+                    <span>无门槛</span>
+                </div>
+                <div class="syz_cp-pack__buy">
+                    <b>¥1.8</b><del>¥60</del><span>1单回本</span>
+                    <button class="syz_cp-pack__btn" type="button">购买</button>
+                </div>
+            </div>
+            <div class="syz_cp-pack">
+                <div class="syz_cp-pack__top">
+                    <b><strong>5</strong><em>元</em> × 6<em>张</em></b>
+                    <span>无门槛</span>
+                </div>
+                <div class="syz_cp-pack__buy">
+                    <b>¥2.1</b><del>¥30</del><span>1单回本</span>
+                    <button class="syz_cp-pack__btn" type="button">购买</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <main class="syz_cp-list">
+        <div class="syz_cp-subtitle">日常神券</div>
+        <div class="syz_coupon">
+            <div class="syz_coupon__amount">¥5<small>满 20 可用</small></div>
+            <div class="syz_coupon__body">
+                <div class="syz_coupon__title">新客立减券</div>
+                <div class="syz_coupon__desc">有效期至 2026-12-31 · 限外卖订单</div>
+            </div>
+            <button class="syz_coupon__btn" type="button">领取</button>
+        </div>
+
+        <div class="syz_coupon">
+            <div class="syz_coupon__amount">¥8<small>满 35 可用</small></div>
+            <div class="syz_coupon__body">
+                <div class="syz_coupon__title">午市专享券</div>
+                <div class="syz_coupon__desc">每日 10:00-14:00 可用 · 不含饮品</div>
+            </div>
+            <button class="syz_coupon__btn" type="button">领取</button>
+        </div>
+
+        <div class="syz_coupon">
+            <div class="syz_coupon__amount">¥3<small>无门槛</small></div>
+            <div class="syz_coupon__body">
+                <div class="syz_coupon__title">饮品无门槛券</div>
+                <div class="syz_coupon__desc">限饮品分类 · 每人限领 1 张</div>
+            </div>
+            <button class="syz_coupon__btn" type="button">领取</button>
+        </div>
+
+        <div class="syz_coupon">
+            <div class="syz_coupon__amount">¥12<small>满 60 可用</small></div>
+            <div class="syz_coupon__body">
+                <div class="syz_coupon__title">聚餐大额券</div>
+                <div class="syz_coupon__desc">适用于全部商家 · 与店铺满减同享</div>
+            </div>
+            <button class="syz_coupon__btn" type="button">领取</button>
+        </div>
+
+        <div class="syz_section-title">使用说明</div>
+        <div class="syz_card">
+            <div class="syz_cell">适用商家<span>全部营业中商家</span></div>
+            <div class="syz_cell">叠加规则<span>可与店铺满减叠加</span></div>
+            <div class="syz_cell">领取限制<span>每个账号每种券限 1 张</span></div>
+        </div>
+    </main>
+
+    <button class="syz_cart" id="syz_cart" type="button" aria-label="购物车">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"
+            stroke-linejoin="round">
+            <path d="M3.2 4.2h2.2l2.3 10.2h9.4l2-7.2H6.5"></path>
+            <circle cx="9.2" cy="18.8" r="1.5"></circle>
+            <circle cx="16.8" cy="18.8" r="1.5"></circle>
+        </svg>
+    </button>
+
+    <nav class="syz_tabbar" id="syz_tabbar"></nav>
+
+    <footer class="syz_footer">
+        <a class="syz_back-home" href="index.html">返回首页</a>
+        <div>美团外卖 · 高级网页设计I 三级项目</div>
+        <div>孙溢周 24002120626</div>
+    </footer>
+
+    <script src="js/config.js"></script>
+    <script src="js/common.js"></script>
+    <script src="js/coupon.js"></script>
+</body>
+
+</html>

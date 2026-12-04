@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<!--
+  作者：孙溢周
+  学号：24002120626
+  建立时间：2026-12-01
+  使用大模型：DeepSeek-V4.1-Flash
+  功能名称：美团拼好饭（分类入口、爆品推荐、拼单商品列表）
+-->
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>美团拼好饭 · 美团外卖</title>
+    <link rel="stylesheet" href="css/sunyizhou.css">
+</head>
+
+<body class="syz_phf-page">
+    <header class="syz_phf-head">
+        <div class="syz_phf-bar">
+            <a class="syz_phf-back syz_back-home" href="index.html" aria-label="返回首页">‹</a>
+            <h1 class="syz_phf-title">美团拼好饭</h1>
+            <span class="syz_phf-loc">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M12 21s6-5.2 6-10a6 6 0 1 0-12 0c0 4.8 6 10 6 10z"></path>
+                    <circle cx="12" cy="11" r="2.2"></circle>
+                </svg>
+                太东民宿(大学城店) ›
+            </span>
+            <button class="syz_phf-share" type="button" aria-label="分享">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 15V4"></path>
+                    <path d="M8 8l4-4 4 4"></path>
+                    <path d="M5 13v6h14v-6"></path>
+                </svg>
+            </button>
+        </div>
+        <div class="syz_phf-sub">
+            0元起送 · 0配送费
+            <span>ⓘ 为何这么实惠</span>
+        </div>
+        <div class="syz_phf-search">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="11" cy="11" r="7"></circle>
+                <path d="M20 20l-3.6-3.6"></path>
+            </svg>
+            <input id="syz_phfKw" type="text" placeholder="瑞幸咖啡">
+            <button id="syz_phfSearchBtn" type="button">搜索</button>
+        </div>
+    </header>
+
+    <div class="syz_phf-notice">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 10v4h3l6 4V6l-6 4z"></path>
+            <path d="M17 9a4 4 0 0 1 0 6"></path>
+        </svg>
+        拼好饭将随机掉落优惠金额，祝您用餐愉快
+    </div>
+
+    <main class="syz_phf-main">
+        <section class="syz_phf-cats">
+            <a class="syz_phf-cat" href="list.html?category=%E5%BF%AB%E9%A4%90">
+                <img src="images/dishes/dish-04.jpg" alt="炒菜盖饭">
+                <span>炒菜盖饭</span>
+            </a>
+            <a class="syz_phf-cat" href="list.html?category=%E5%BF%AB%E9%A4%90">
+                <img src="images/dishes/dish-08.jpg" alt="汉堡披萨">
+                <span>汉堡披萨</span>
+            </a>
+            <a class="syz_phf-cat" href="list.html?category=%E9%A5%AE%E5%93%81">
+                <img src="images/dishes/dish-10.jpg" alt="饮品甜点">
+                <span>饮品甜点</span>
+            </a>
+            <a class="syz_phf-cat" href="list.html?category=%E5%A4%9C%E5%AE%B5">
+                <img src="images/dishes/dish-03.jpg" alt="小吃麻辣烫">
+                <span>小吃麻辣烫</span>
+            </a>
+            <a class="syz_phf-cat" href="list.html?category=%E5%BF%AB%E9%A4%90">
+                <img src="images/dishes/dish-07.jpg" alt="炸鸡">
+                <span>炸鸡</span>
+            </a>
+            <a class="syz_phf-cat" href="list.html">
+                <i class="syz_phf-badge syz_phf-badge--red">爆</i>
+                <span>爆品一口价</span>
+            </a>
+            <a class="syz_phf-cat" href="list.html">
+                <i class="syz_phf-badge syz_phf-badge--gold">榜</i>
+                <span>人气口碑榜</span>
+            </a>
+            <a class="syz_phf-cat" href="list.html">
+                <i class="syz_phf-badge syz_phf-badge--green">盾</i>
+                <span>亮厨商家</span>
+            </a>
+        </section>
+
+        <section class="syz_phf-promos">
+            <a class="syz_phf-promo" href="detail.html?id=5">
+                <div class="syz_phf-promo__head">
+                    <b class="is_red">爆品一口价</b>
+                    <span>大牌天天有</span>
+                </div>
+                <div class="syz_phf-promo__body">
+                    <img src="images/dishes/dish-09.jpg" alt="奶茶三兄弟中杯">
+                    <div class="syz_phf-promo__info">
+                        <p class="syz_phf-promo__name">奶茶三兄弟中杯</p>
+                        <div class="syz_phf-promo__price">¥11.3<span>到手价</span></div>
+                    </div>
+                </div>
+            </a>
+            <a class="syz_phf-promo" href="detail.html?id=5">
+                <div class="syz_phf-promo__head">
+                    <b>到店自取</b>
+                    <span>干净看得见</span>
+                </div>
+                <div class="syz_phf-promo__body">
+                    <img src="images/dishes/dish-10.jpg" alt="咖啡 东方茉莉">
+                    <div class="syz_phf-promo__info">
+                        <p class="syz_phf-promo__name">小咖啡咖啡 东方茉莉</p>
+                        <div class="syz_phf-promo__price">¥4.99<span>自取价</span></div>
+                    </div>
+                </div>
+            </a>
+        </section>
+
+        <div class="syz_phf-filters">
+            <button class="syz_phf-chip" type="button"><i></i>30分钟达</button>
+            <button class="syz_phf-chip" type="button"><i class="is_orange"></i>高分商品</button>
+            <button class="syz_phf-chip" type="button"><i class="is_orange"></i>连锁商家</button>
+            <button class="syz_phf-chip" type="button">3km内</button>
+            <button class="syz_phf-chip syz_phf-chip--icon" type="button" aria-label="筛选">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+                    <path d="M4 7h16M7 12h10M10 17h4"></path>
+                </svg>
+            </button>
+        </div>
+
+        <section class="syz_phf-list" id="syz_phfList">
+            <div class="syz_loading">正在加载拼好饭</div>
+        </section>
+    </main>
+
+    <nav class="syz_phf-nav">
+        <a class="syz_phf-nav__item is_active" href="pinhaofan.html">
+            <span class="syz_phf-nav__logo">拼好饭</span>
+        </a>
+        <a class="syz_phf-nav__item" href="list.html">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3.5" y="3.5" width="7" height="7" rx="1.5"></rect>
+                <rect x="13.5" y="3.5" width="7" height="7" rx="1.5"></rect>
+                <rect x="3.5" y="13.5" width="7" height="7" rx="1.5"></rect>
+                <rect x="13.5" y="13.5" width="7" height="7" rx="1.5"></rect>
+            </svg>
+            <span>分类</span>
+        </a>
+        <a class="syz_phf-nav__item" href="orders.html">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="5" y="3.5" width="14" height="17" rx="2"></rect>
+                <path d="M9 8h6M9 12h6M9 16h4"></path>
+            </svg>
+            <span>订单</span>
+        </a>
+        <a class="syz_phf-nav__item" href="profile.html">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="8.5" r="3.5"></circle>
+                <path d="M5 20c1.2-3.6 3.8-5.4 7-5.4s5.8 1.8 7 5.4"></path>
+            </svg>
+            <span>我的</span>
+        </a>
+    </nav>
+
+    <script src="js/config.js"></script>
+    <script src="js/common.js"></script>
+    <script src="js/pinhaofan.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<!--
+  作者：孙溢周
+  建立时间：2026-12-01
+  使用大模型：DeepSeek-V4.1-Flash
+  功能名称：关于本项目（项目介绍、技术说明、canvas 动效）
+-->
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>关于 · 美团外卖</title>
+    <link rel="stylesheet" href="css/sunyizhou.css">
+</head>
+
+<body>
+    <header class="syz_header">
+        <a class="syz_header__back" href="index.html">‹</a>
+        <span class="syz_header__title">关于本项目</span>
+    </header>
+
+    <canvas id="syz_canvas" width="480" height="150"
+        style="display: block; width: 100%; height: 150px; background: linear-gradient(135deg, #ffd100, #ffb703);"></canvas>
+
+    <main class="syz_main">
+        <div class="syz_card" style="padding: 16px;">
+            <h2 style="font-size: 17px;">美团外卖 · 移动端复刻</h2>
+            <p style="margin-top: 8px; font-size: 13px; color: #55555f; line-height: 1.8;">
+                本项目是《高级网页设计I》三级项目，以美团外卖 App 为模仿对象，用原生 HTML5 + CSS3 + ES6
+                实现移动端外卖网站，后端为 Node.js + Express（端口 8626），数据存 MySQL，接口统一以 /api 为前缀，AI 选餐由后端接口提供。
+            </p>
+        </div>
+
+        <div class="syz_section-title">页面清单</div>
+        <div class="syz_card">
+            <div class="syz_cell">首页<span>轮播 / 金刚区 / 推荐商家</span></div>
+            <div class="syz_cell">商家列表<span>分类筛选 / 排序 / 分页</span></div>
+            <div class="syz_cell">商家详情<span>菜品列表 / AI 选餐 / 下单</span></div>
+            <div class="syz_cell">搜索<span>关键词搜商家与菜品</span></div>
+            <div class="syz_cell">登录 / 注册<span>图形验证码 + 表单校验</span></div>
+            <div class="syz_cell">个人中心<span>资料 / 我的订单 / 退出</span></div>
+            <div class="syz_cell">后台管理<span>仪表盘 + 三实体 CRUD</span></div>
+        </div>
+
+        <div class="syz_section-title">技术说明</div>
+        <div class="syz_card">
+            <div class="syz_cell">结构<span>原生 HTML5，8 前台页 + 4 后台页</span></div>
+            <div class="syz_cell">样式<span>原生 CSS3（Flex / Grid / 动画）</span></div>
+            <div class="syz_cell">交互<span>原生 ES6+ / fetch / Canvas</span></div>
+            <div class="syz_cell">数据<span>Node.js + Express + MySQL</span></div>
+            <div class="syz_cell">图表<span>原生 Canvas 绘制</span></div>
+        </div>
+
+        <div class="syz_section-title">作者</div>
+        <div class="syz_card">
+            <div class="syz_cell">姓名<span>孙溢周</span></div>
+            <div class="syz_cell">学号<span>24002120626</span></div>
+            <div class="syz_cell">说明<span>课程练习作品，仅用于教学演示</span></div>
+        </div>
+    </main>
+
+    <footer class="syz_footer">
+        <a class="syz_back-home" href="index.html">返回首页</a>
+        <div>美团外卖 · 高级网页设计I 三级项目</div>
+        <div>孙溢周 24002120626</div>
+    </footer>
+
+    <script src="js/config.js"></script>
+    <script src="js/common.js"></script>
+    <script src="js/about.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<!--
+  作者：孙溢周
+  学号：24002120626
+  建立时间：2026-12-01
+  使用大模型：DeepSeek-V4.1-Flash
+  功能名称：神抢手（每日秒杀场次、限时好品、分类筛选、秒杀商品列表）
+-->
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>神抢手 · 美团外卖</title>
+    <link rel="stylesheet" href="css/sunyizhou.css">
+</head>
+
+<body class="syz_sqs-page">
+    <header class="syz_sqs-head">
+        <div class="syz_sqs-bar">
+            <a class="syz_sqs-back syz_back-home" href="index.html" aria-label="返回首页">‹</a>
+            <h1 class="syz_sqs-title">神抢手</h1>
+            <span class="syz_sqs-loc">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M12 21s6-5.2 6-10a6 6 0 1 0-12 0c0 4.8 6 10 6 10z"></path>
+                    <circle cx="12" cy="11" r="2.2"></circle>
+                </svg>
+                大东民宿(…
+            </span>
+            <a class="syz_sqs-search" href="search.html">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="11" cy="11" r="7"></circle>
+                    <path d="M20 20l-3.6-3.6"></path>
+                </svg>
+                <span>临榆炸鸡腿</span>
+                <i class="syz_sqs-hot">热</i>
+            </a>
+            <button class="syz_sqs-share" type="button" aria-label="分享">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M7 12V6.5h10V12"></path>
+                    <path d="M5 12h14v7H5z"></path>
+                </svg>
+            </button>
+        </div>
+
+        <div class="syz_sqs-hero">
+            <span class="syz_sqs-baopei">买贵必赔 ›</span>
+            <div class="syz_sqs-daily">
+                <span class="syz_sqs-gem"></span>每日秒杀
+            </div>
+        </div>
+
+        <div class="syz_sqs-times">
+            <div class="syz_sqs-now">
+                <b id="syz_sqsClock">01:02:12</b>
+                <span>17:00场</span>
+            </div>
+            <div class="syz_sqs-time">
+                <b>11:00</b>
+                <span>明日开抢</span>
+            </div>
+            <div class="syz_sqs-time">
+                <b>20:00</b>
+                <span>明日开抢</span>
+            </div>
+        </div>
+    </header>
+
+    <main class="syz_sqs-main">
+        <section class="syz_sqs-flash">
+            <div class="syz_sqs-sec-head">
+                <b>低价好品，每天准时开抢</b>
+                <a class="syz_sqs-sec-more" href="list.html">查看更多 ›</a>
+            </div>
+            <div class="syz_sqs-cards">
+                <a class="syz_sqs-card" href="detail.html?id=5">
+                    <span class="syz_sqs-card__pic-wrap">
+                        <img class="syz_sqs-card__pic" src="images/dishes/dish-09.jpg" alt="满杯百香果">
+                        <i class="syz_sqs-card__tag">双倍果肉</i>
+                    </span>
+                    <span class="syz_sqs-card__name">鲜果茶铺 满杯百香果</span>
+                    <span class="syz_sqs-card__sold">已抢37%</span>
+                    <span class="syz_sqs-card__foot">
+                        <b class="syz_sqs-card__price">¥9.9<span>秒杀价</span></b>
+                        <span class="syz_sqs-card__btn">抢</span>
+                    </span>
+                </a>
+                <a class="syz_sqs-card" href="detail.html?id=5">
+                    <span class="syz_sqs-card__pic-wrap">
+                        <img class="syz_sqs-card__pic" src="images/dishes/dish-10.jpg" alt="杨枝甘露">
+                        <i class="syz_sqs-card__tag">随心配</i>
+                    </span>
+                    <span class="syz_sqs-card__name">鲜果茶铺 杨枝甘露大杯</span>
+                    <span class="syz_sqs-card__sold">火爆开抢</span>
+                    <span class="syz_sqs-card__foot">
+                        <b class="syz_sqs-card__price">¥12.9<span>秒杀价</span></b>
+                        <span class="syz_sqs-card__btn">抢</span>
+                    </span>
+                </a>
+                <a class="syz_sqs-card" href="detail.html?id=6">
+                    <span class="syz_sqs-card__pic-wrap">
+                        <img class="syz_sqs-card__pic" src="images/dishes/dish-16.jpg" alt="南瓜浓汤">
+                        <i class="syz_sqs-card__tag">暖冬热饮</i>
+                    </span>
+                    <span class="syz_sqs-card__name">深夜食堂 南瓜浓汤</span>
+                    <span class="syz_sqs-card__sold">火爆开抢</span>
+                    <span class="syz_sqs-card__foot">
+                        <b class="syz_sqs-card__price">¥7.9<span>秒杀价</span></b>
+                        <span class="syz_sqs-card__btn">抢</span>
+                    </span>
+                </a>
+            </div>
+        </section>
+
+        <a class="syz_sqs-free" href="coupon.html">
+            <div class="syz_sqs-free__body">
+                <b>下单满100免费领大牌</b>
+                <span>1128-1204累计满100元得免单</span>
+            </div>
+            <span class="syz_sqs-free__btn">参与免单</span>
+            <i class="syz_sqs-free__gift">¥</i>
+        </a>
+
+        <nav class="syz_sqs-tabs" id="syz_sqsTabs">
+            <button class="syz_sqs-tab is_active" type="button">推荐</button>
+            <button class="syz_sqs-tab" type="button">尝鲜</button>
+            <button class="syz_sqs-tab" type="button">单人餐</button>
+            <button class="syz_sqs-tab" type="button">多人餐</button>
+            <button class="syz_sqs-tab" type="button">咖啡奶茶</button>
+            <button class="syz_sqs-tab" type="button">汉堡披萨</button>
+        </nav>
+
+        <div class="syz_sqs-chips" id="syz_sqsChips">
+            <button class="syz_sqs-chip is_active" type="button">必点榜</button>
+            <button class="syz_sqs-chip" type="button">点评高分</button>
+            <button class="syz_sqs-chip" type="button">美团专享</button>
+            <button class="syz_sqs-chip" type="button">暖冬暖心</button>
+            <button class="syz_sqs-chip" type="button">30分钟送达</button>
+        </div>
+
+        <section class="syz_sqs-list">
+            <a class="syz_sqs-goods" href="detail.html?id=5">
+                <img class="syz_sqs-goods__pic" src="images/dishes/dish-10.jpg" alt="杨枝甘露">
+                <div class="syz_sqs-goods__body">
+                    <div class="syz_sqs-goods__name">
+                        <i class="syz_sqs-goods__tag syz_sqs-goods__tag--gold">美团团享</i>
+                        <i class="syz_sqs-goods__tag syz_sqs-goods__tag--red">买贵必赔</i>
+                        鲜果茶铺 杨枝甘露真果肉多杯装
+                    </div>
+                    <div class="syz_sqs-goods__desc">“实物跟商家描述一致”</div>
+                    <div class="syz_sqs-goods__meta">4.8km 27分钟 配送约0.1元</div>
+                    <div class="syz_sqs-goods__price">
+                        <span class="syz_sqs-goods__label">到手价</span>
+                        <b>¥23.2</b>
+                        <span class="syz_sqs-goods__discount">享7.1折</span>
+                        <del>¥32.79</del>
+                        <span class="syz_sqs-goods__hot">热卖中</span>
+                    </div>
+                </div>
+            </a>
+
+            <a class="syz_sqs-goods" href="detail.html?id=5">
+                <img class="syz_sqs-goods__pic" src="images/dishes/dish-09.jpg" alt="满杯百香果">
+                <div class="syz_sqs-goods__body">
+                    <div class="syz_sqs-goods__name">
+                        <i class="syz_sqs-goods__tag syz_sqs-goods__tag--gold">美团团享</i>
+                        鲜果茶铺 满杯百香果真茶底不可少
+                    </div>
+                    <div class="syz_sqs-goods__desc">“茶香浓郁，酸甜不腻”</div>
+                    <div class="syz_sqs-goods__meta">4.8km 24分钟 免配送费</div>
+                    <div class="syz_sqs-goods__price">
+                        <span class="syz_sqs-goods__label">到手价</span>
+                        <b>¥18.2</b>
+                        <span class="syz_sqs-goods__discount">享6.9折</span>
+                        <del>¥26.40</del>
+                        <span class="syz_sqs-goods__hot">月售200+</span>
+                    </div>
+                </div>
+            </a>
+
+            <a class="syz_sqs-goods" href="detail.html?id=4">
+                <img class="syz_sqs-goods__pic" src="images/dishes/dish-07.jpg" alt="炭火烤肉饭">
+                <div class="syz_sqs-goods__body">
+                    <div class="syz_sqs-goods__name">
+                        <i class="syz_sqs-goods__tag syz_sqs-goods__tag--red">买贵必赔</i>
+                        炭火烤肉饭 招牌炭火烤肉饭配溏心蛋
+                    </div>
+                    <div class="syz_sqs-goods__desc">“现烤现做，肉量给足”</div>
+                    <div class="syz_sqs-goods__meta">693m 22分钟 免配送费</div>
+                    <div class="syz_sqs-goods__price">
+                        <span class="syz_sqs-goods__label">到手价</span>
+                        <b>¥21.9</b>
+                        <span class="syz_sqs-goods__discount">享7.8折</span>
+                        <del>¥28.00</del>
+                        <span class="syz_sqs-goods__hot">热卖中</span>
+                    </div>
+                </div>
+            </a>
+
+            <a class="syz_sqs-goods" href="detail.html?id=1">
+                <img class="syz_sqs-goods__pic" src="images/dishes/dish-01.jpg" alt="招牌红烧牛肉面">
+                <div class="syz_sqs-goods__body">
+                    <div class="syz_sqs-goods__name">
+                        <i class="syz_sqs-goods__tag syz_sqs-goods__tag--gold">美团团享</i>
+                        老碗面·手擀面 招牌红烧牛肉面
+                    </div>
+                    <div class="syz_sqs-goods__desc">“牛肉大块，汤头醇厚”</div>
+                    <div class="syz_sqs-goods__meta">1.2km 28分钟 配送约2元</div>
+                    <div class="syz_sqs-goods__price">
+                        <span class="syz_sqs-goods__label">到手价</span>
+                        <b>¥23.5</b>
+                        <span class="syz_sqs-goods__discount">享7.9折</span>
+                        <del>¥32.00</del>
+                        <span class="syz_sqs-goods__hot">热卖中</span>
+                    </div>
+                </div>
+            </a>
+        </section>
+    </main>
+
+    <nav class="syz_tabbar" id="syz_tabbar"></nav>
+
+    <script src="js/config.js"></script>
+    <script src="js/common.js"></script>
+    <script src="js/shenqiangshou.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<!--
+  作者：孙溢周
+  建立时间：2026-12-01
+  使用大模型：DeepSeek-V4.1-Flash
+  功能名称：后台仪表盘（数据统计 + 原生 Canvas 图表）
+-->
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>后台仪表盘 · 美团外卖</title>
+    <link rel="stylesheet" href="../css/sunyizhou.css">
+</head>
+
+<body>
+    <header class="syz_header">
+        <span class="syz_header__brand">商家后台</span>
+        <a class="syz_header__link" href="../index.html">返回前台</a>
+    </header>
+
+    <nav class="syz_admin-nav">
+        <a class="is_active" href="index.html">仪表盘</a>
+        <a href="merchant.html">商家管理</a>
+        <a href="dish.html">菜品管理</a>
+        <a href="order.html">订单管理</a>
+    </nav>
+
+    <main class="syz_main">
+        <div class="syz_stat-grid" id="syz_stats">
+            <div class="syz_stat-card"><p>商家总数</p><b id="syz_statMerchant">-</b></div>
+            <div class="syz_stat-card"><p>菜品总数</p><b id="syz_statDish">-</b></div>
+            <div class="syz_stat-card"><p>订单总数</p><b id="syz_statOrder">-</b></div>
+            <div class="syz_stat-card"><p>订单总额（元）</p><b id="syz_statAmount">-</b></div>
+        </div>
+
+        <div class="syz_section-title">菜品分类占比<small>来自接口 /api/stats/category</small></div>
+        <div class="syz_chart" id="syz_chartCategory"></div>
+
+        <div class="syz_section-title">近 7 天订单量<small>来自接口 /api/stats/daily</small></div>
+        <div class="syz_chart" id="syz_chartDaily" style="height: 220px;"></div>
+    </main>
+
+    <footer class="syz_footer">
+        <a class="syz_back-home" href="../index.html">返回首页</a>
+        <div>美团外卖 · 高级网页设计I 三级项目</div>
+        <div>孙溢周 24002120626</div>
+    </footer>
+
+    <script src="../js/config.js"></script>
+    <script src="../js/common.js"></script>
+    <script src="../js/admin.js"></script>
+    <script src="../js/admin-index.js"></script>
+</body>
+
+</html>

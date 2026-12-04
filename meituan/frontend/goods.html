@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<!--
+  作者：孙溢周
+  学号：24002120626
+  建立时间：2026-12-01
+  使用大模型：DeepSeek-V4.1-Flash
+  功能名称：闪购分类页（每日神价、分类切换、商家商品列表）
+-->
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>闪购 · 美团外卖</title>
+    <link rel="stylesheet" href="css/sunyizhou.css">
+</head>
+
+<body class="syz_mg-page">
+    <header class="syz_mg-head">
+        <div class="syz_mg-bar">
+            <a class="syz_mg-back syz_back-home" href="index.html" aria-label="返回首页">‹</a>
+            <h1 class="syz_mg-title">闪购</h1>
+            <span class="syz_mg-loc">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M12 21s6-5.2 6-10a6 6 0 1 0-12 0c0 4.8 6 10 6 10z"></path>
+                    <circle cx="12" cy="11" r="2.2"></circle>
+                </svg>
+                太东民宿(大学城店) ›
+            </span>
+            <span class="syz_mg-pill">国家补贴</span>
+            <button class="syz_mg-more" type="button" aria-label="更多">···</button>
+        </div>
+        <div class="syz_mg-search">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="11" cy="11" r="7"></circle>
+                <path d="M20 20l-3.6-3.6"></path>
+            </svg>
+            <input id="syz_mgSearch" type="text" placeholder="毛孩生病，药品最快30分钟送达">
+            <a class="syz_mg-search__btn" href="search.html">搜索</a>
+        </div>
+    </header>
+
+    <main class="syz_mg-main">
+        <section class="syz_mg-banner">
+            <div class="syz_mg-banner__text">
+                <h2 id="syz_mgBannerTitle">冬日暖锅 即刻到家</h2>
+                <span>领券满 49 减 12 元 ›</span>
+            </div>
+            <div class="syz_mg-banner__pics" id="syz_mgBannerPics"></div>
+        </section>
+
+        <section class="syz_mg-deal">
+            <div class="syz_mg-deal__head">
+                <div>
+                    <b>每日神价</b>
+                    <span>官方补贴 天天低价！</span>
+                </div>
+                <span class="syz_mg-deal__more">更多 ›</span>
+            </div>
+            <div class="syz_mg-deal__grid" id="syz_mgDeal"></div>
+        </section>
+
+        <nav class="syz_mg-cats" id="syz_mgCats"></nav>
+
+        <div class="syz_mg-filters">
+            <button class="syz_mg-filter is_sort" type="button">综合排序<i>▾</i></button>
+            <button class="syz_mg-filter is_orange" type="button">神券商家</button>
+            <button class="syz_mg-filter" type="button">15分钟达</button>
+            <button class="syz_mg-filter" type="button">免配送费</button>
+            <button class="syz_mg-filter syz_mg-filter--icon" type="button" aria-label="筛选">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+                    <path d="M4 7h16M7 12h10M10 17h4"></path>
+                </svg>
+            </button>
+        </div>
+
+        <section class="syz_mg-shops" id="syz_mgShops"></section>
+    </main>
+
+    <nav class="syz_mg-nav">
+        <a class="syz_mg-nav__item is_active" href="goods.html">
+            <span class="syz_mg-nav__circle">闪购</span>
+            <span>闪购</span>
+        </a>
+        <a class="syz_mg-nav__item" href="coupon.html">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M4 9V6h16v3a3 3 0 0 0 0 6v3H4v-3a3 3 0 0 0 0-6z"></path>
+                <path d="M14 6v12"></path>
+            </svg>
+            <span>减10</span>
+            <em>营养乳品</em>
+        </a>
+        <a class="syz_mg-nav__item is_center" href="coupon.html">
+            <span class="syz_mg-nav__red">神券</span>
+            <em class="is_red">抽免单</em>
+        </a>
+        <a class="syz_mg-nav__item" href="coupon.html">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M4 10h16v9a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1z"></path>
+                <path d="M4 7h16v3H4zM12 7v13"></path>
+            </svg>
+            <span>免单</span>
+            <em>啤酒免单</em>
+        </a>
+        <a class="syz_mg-nav__item" href="orders.html">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="5" y="3.5" width="14" height="17" rx="2"></rect>
+                <path d="M9 8h6M9 12h6M9 16h4"></path>
+            </svg>
+            <span>订单</span>
+        </a>
+    </nav>
+
+    <script src="js/config.js"></script>
+    <script src="js/common.js"></script>
+    <script src="js/goods.js"></script>
+</body>
+
+</html>

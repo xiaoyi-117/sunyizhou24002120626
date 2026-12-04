@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<!--
+  作者：孙溢周
+  建立时间：2026-12-01
+  使用大模型：DeepSeek-V4.1-Flash
+  功能名称：商家详情（菜品列表 + AI 选餐 + 下单）
+-->
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>商家详情 · 美团外卖</title>
+    <link rel="stylesheet" href="css/sunyizhou.css">
+</head>
+
+<body>
+    <header class="syz_header">
+        <a class="syz_header__back" href="list.html">‹</a>
+        <span class="syz_header__title">店铺详情</span>
+    </header>
+
+    <main style="padding-bottom: 20px;">
+        <div class="syz_hero">
+            <img id="syz_heroImg" src="images/shops/shop-01.jpg" alt="店铺招牌">
+        </div>
+
+        <div class="syz_detail-head">
+            <h2 id="syz_name">加载中…</h2>
+            <p id="syz_intro"></p>
+            <div class="syz_detail-facts" id="syz_facts"></div>
+        </div>
+
+        <div style="padding: 0 14px;">
+            <div class="syz_section-title">
+                招牌菜品
+                <small id="syz_dishCount">共 0 道</small>
+            </div>
+            <div class="syz_shop-list" id="syz_dishList">
+                <div class="syz_loading">正在加载菜品</div>
+            </div>
+
+            <div class="syz_ai">
+                <div class="syz_ai__title">
+                    <span>AI 智能选餐</span>
+                    <button class="syz_ai__btn" id="syz_aiBtn">帮我选</button>
+                </div>
+                <div class="syz_ai__out" id="syz_aiOut">点「帮我选」，由大模型结合本店菜品与预算推荐一份搭配。</div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="syz_footer">
+        <a class="syz_back-home" href="index.html">返回首页</a>
+        <div>美团外卖 · 高级网页设计I 三级项目</div>
+        <div>孙溢周 24002120626</div>
+    </footer>
+
+    <script src="js/config.js"></script>
+    <script src="js/common.js"></script>
+    <script src="js/detail.js"></script>
+</body>
+
+</html>

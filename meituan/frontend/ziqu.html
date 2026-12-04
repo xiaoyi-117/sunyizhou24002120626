@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<!--
+  作者：孙溢周
+  建立时间：2026-12-02
+  使用大模型：DeepSeek-V4.1-Flash
+  功能名称：美团自取页（爆品特惠、分类入口、自取商家列表）
+-->
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>美团自取 · 美团外卖</title>
+    <link rel="stylesheet" href="css/sunyizhou.css">
+</head>
+
+<body class="syz_zq-page">
+    <header class="syz_header syz_home-head syz_zq-head">
+        <div class="syz_home-head__tabs">
+            <a class="syz_home-tab" href="index.html">首页</a>
+            <i class="syz_home-head__split"></i>
+            <span class="syz_home-tab is_active">自取<em class="syz_zq-save">更省</em></span>
+        </div>
+        <div class="syz_home-head__right">
+            <span class="syz_home-head__loc">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M12 21s6-5.2 6-10a6 6 0 1 0-12 0c0 4.8 6 10 6 10z"></path>
+                    <circle cx="12" cy="11" r="2.2"></circle>
+                </svg>
+                <span>大连东软信息学院（博川...</span>
+            </span>
+            <a class="syz_zq-search" href="search.html" aria-label="搜索">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="11" cy="11" r="7"></circle>
+                    <path d="M20 20l-3.6-3.6"></path>
+                </svg>
+            </a>
+        </div>
+    </header>
+
+    <main class="syz_main syz_zq-main">
+        <section class="syz_zq-deal">
+            <h2 class="syz_zq-deal__title">爆品特惠</h2>
+            <div class="syz_zq-deal__list" id="syz_zqDeals"></div>
+        </section>
+
+        <nav class="syz_zq-cats" id="syz_zqCats"></nav>
+
+        <div class="syz_zq-filters">
+            <button class="syz_zq-filter is_active" type="button">综合排序<svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 8l7 8 7-8"></path></svg></button>
+            <button class="syz_zq-filter" type="button">距离</button>
+            <button class="syz_zq-filter" type="button">10分钟取餐</button>
+            <button class="syz_zq-filter" type="button">0元起购</button>
+        </div>
+
+        <div class="syz_zq-shops" id="syz_zqShops"></div>
+
+        <footer class="syz_footer">
+            <a class="syz_back-home" href="index.html">返回课程首页</a>
+            <div>美团外卖 · 高级网页设计I 三级项目</div>
+            <div>孙溢周 24002120626</div>
+        </footer>
+    </main>
+
+    <button class="syz_cart" id="syz_cart" type="button" aria-label="购物车">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3.2 4.2h2.2l2.3 10.2h9.4l2-7.2H6.5"></path>
+            <circle cx="9.2" cy="18.8" r="1.5"></circle>
+            <circle cx="16.8" cy="18.8" r="1.5"></circle>
+        </svg>
+    </button>
+
+    <footer class="syz_tabbar" id="syz_tabbar"></footer>
+
+    <script src="js/config.js"></script>
+    <script src="js/common.js"></script>
+    <script src="js/ziqu.js"></script>
+</body>
+
+</html>

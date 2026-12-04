@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<!--
+  作者：孙溢周
+  建立时间：2026-12-01
+  使用大模型：DeepSeek-V4.1-Flash
+  功能名称：商家列表（分类筛选 + 排序 + 分页）
+-->
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>商家列表 · 美团外卖</title>
+    <link rel="stylesheet" href="css/sunyizhou.css">
+</head>
+
+<body>
+    <header class="syz_header">
+        <a class="syz_header__back" href="index.html">‹</a>
+        <span class="syz_header__title">附近商家</span>
+        <a class="syz_search syz_search--sm" href="search.html">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="11" cy="11" r="7"></circle>
+                <path d="M20 20l-3.6-3.6"></path>
+            </svg>
+            <span>搜索</span>
+        </a>
+    </header>
+
+    <main class="syz_main">
+        <div class="syz_tags" id="syz_tags"></div>
+        <div class="syz_tags" id="syz_sorts"></div>
+        <div class="syz_shop-list" id="syz_shopList">
+            <div class="syz_loading">正在加载商家</div>
+        </div>
+        <div class="syz_pager" id="syz_pager"></div>
+    </main>
+
+    <footer class="syz_footer">
+        <a class="syz_back-home" href="index.html">返回首页</a>
+        <div>美团外卖 · 高级网页设计I 三级项目</div>
+        <div>孙溢周 24002120626</div>
+    </footer>
+
+    <button class="syz_cart" id="syz_cart" type="button" aria-label="购物车">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3.2 4.2h2.2l2.3 10.2h9.4l2-7.2H6.5"></path>
+            <circle cx="9.2" cy="18.8" r="1.5"></circle>
+            <circle cx="16.8" cy="18.8" r="1.5"></circle>
+        </svg>
+    </button>
+
+    <nav class="syz_tabbar" id="syz_tabbar"></nav>
+
+    <script src="js/config.js"></script>
+    <script src="js/common.js"></script>
+    <script src="js/list.js"></script>
+</body>
+
+</html>
