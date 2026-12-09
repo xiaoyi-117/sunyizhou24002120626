@@ -203,6 +203,11 @@ if (syz_isLogin()) {
 document.getElementById('syz_setLogout').hidden = !syz_isLogin();
 syz_renderTabbar('profile');
 
+// 函数功能：从首页地址入口进入时，自动打开“我的地址”弹层
+if (location.hash === '#address') {
+    syz_openAddress();
+}
+
 document.querySelector('.syz_profile-info').addEventListener('click', syz_clickUserInfo);
 
 document.getElementById('syz_settingBtn').addEventListener('click', syz_openSetting);
