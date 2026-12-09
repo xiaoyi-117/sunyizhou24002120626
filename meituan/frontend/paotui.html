@@ -186,6 +186,23 @@
         </section>
     </main>
 
+    <div class="syz_addr-mask" id="syz_ptAddrMask">
+        <div class="syz_addr-sheet">
+            <div class="syz_addr-head">
+                <h3>选择地址</h3>
+                <button class="syz_addr-close" id="syz_ptAddrClose" type="button" aria-label="关闭">×</button>
+            </div>
+            <div class="syz_addr-list" id="syz_ptAddrList"></div>
+            <button class="syz_addr-add" id="syz_ptAddrAdd" type="button">+ 新增地址</button>
+            <div class="syz_addr-form" id="syz_ptAddrForm" hidden>
+                <input class="syz_input" id="syz_ptAddrName" type="text" placeholder="联系人姓名" maxlength="20">
+                <input class="syz_input" id="syz_ptAddrPhone" type="tel" placeholder="手机号" maxlength="11">
+                <input class="syz_input" id="syz_ptAddrText" type="text" placeholder="请输入详细地址" maxlength="80">
+                <button class="syz_btn syz_btn--block" id="syz_ptAddrSave" type="button">保存地址</button>
+            </div>
+        </div>
+    </div>
+
     <nav class="syz_pt-nav">
         <a class="syz_pt-nav__item is_active" href="paotui.html">
             <span class="syz_pt-nav__circle">跑腿</span>

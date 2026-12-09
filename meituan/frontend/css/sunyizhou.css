@@ -1706,6 +1706,14 @@ button.syz_func {
     background: #fafafa;
 }
 
+.syz_addr-item.is_selectable {
+    cursor: pointer;
+}
+
+.syz_addr-item.is_selectable:hover {
+    background: #fff4ec;
+}
+
 .syz_addr-item__body {
     flex: 1;
     min-width: 0;
