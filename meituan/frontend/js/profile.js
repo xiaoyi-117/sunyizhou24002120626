@@ -88,6 +88,8 @@ if (syz_isLogin()) {
 } else {
     document.querySelector('.syz_profile-info').classList.add('is_unlogin');
 }
+// 函数功能：仅登录后显示设置面板中的“退出账号”，未登录时隐藏
+document.getElementById('syz_setLogout').hidden = !syz_isLogin();
 syz_renderTabbar('profile');
 
 document.querySelector('.syz_profile-info').addEventListener('click', syz_clickUserInfo);
