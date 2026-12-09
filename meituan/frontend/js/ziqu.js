@@ -3,25 +3,8 @@
 // 功能：自取页（爆品特惠、分类入口、自取商家与商品列表）
 // ============================================================
 
-// 爆品特惠横向卡片数据
-const syz_zqDeals = [
-    {
-        syz_img: 'images/dishes/dish-02.jpg', syz_brand: '财福星', syz_dist: '距离/79m',
-        syz_name: '财福星铁板鸡架砂锅米线', syz_price: 12.0, syz_origin: 21.5
-    },
-    {
-        syz_img: 'images/dishes/dish-12.jpg', syz_brand: '顺城家', syz_dist: '距离/116m',
-        syz_name: '顺城家香鲜羊油饼', syz_price: 4.0, syz_origin: 8
-    },
-    {
-        syz_img: 'images/goods/goods-02.jpg', syz_brand: '沪上阿姨', syz_dist: '距离/1.5km',
-        syz_name: '沪上阿姨·精厚芋泥波波奶茶', syz_price: 9.77, syz_origin: 15
-    },
-    {
-        syz_img: 'images/goods/goods-01.jpg', syz_brand: 'CoCo都可', syz_dist: '距离/1.6km',
-        syz_name: 'CoCo都可（天... 黑糖珍珠拿铁咖啡', syz_price: 7.97, syz_origin: 16
-    }
-];
+// 爆品特惠横向卡片数据（运行时从后端 /api/dishes 加载）
+let syz_zqDeals = [];
 
 // 分类入口数据（第一项为自取全部）
 const syz_zqCats = [
@@ -34,71 +17,55 @@ const syz_zqCats = [
     { syz_name: '米粉面食', syz_icon: 'images/dishes/dish-01.jpg' }
 ];
 
-// 自取商家数据（含门店图、标签、优惠与在售商品）
-const syz_zqShops = [
-    {
-        syz_name: '瑞幸咖啡（大连天地软件园金翘楼店）', syz_rating: '4.6', syz_label: '金鹏楼',
-        syz_pic: 'images/shops/shop-04.jpg', syz_dist: '距您1.6km',
-        syz_tags: [
-            { syz_text: '全店满25减3', syz_red: true },
-            { syz_text: '6分钟可取餐' },
-            { syz_text: '买过2次' },
-            { syz_text: '近30天401人复购' }
-        ],
-        syz_goods: [
-            { syz_name: '标准美式', syz_img: 'images/goods/goods-02.jpg', syz_price: 9.9, syz_origin: 13, syz_tag: '一口价' },
-            { syz_name: '苹果C冰茶', syz_img: 'images/dishes/dish-09.jpg', syz_price: 10.3, syz_origin: 13, syz_tag: '一口价' },
-            { syz_name: '全冰经典拿铁', syz_img: 'images/goods/goods-01.jpg', syz_price: 10.3, syz_origin: 13 },
-            { syz_name: '橙C美式', syz_img: 'images/dishes/dish-10.jpg', syz_price: 10.8, syz_origin: 13, syz_originHide: true }
-        ]
-    },
-    {
-        syz_name: '沪上阿姨·精选茶饮（大连天地软件园...', syz_rating: '4.9', syz_label: '瑞安天地软件园',
-        syz_pic: 'images/shops/shop-05.jpg', syz_dist: '距您1.5km',
-        syz_tags: [
-            { syz_text: '全店8.8折', syz_red: true },
-            { syz_text: '14分钟可取餐' },
-            { syz_text: '自取4次' }
-        ],
-        syz_goods: [
-            { syz_name: '波波奶茶（...', syz_img: 'images/goods/goods-01.jpg', syz_price: 4.9, syz_origin: 10.2, syz_tag: '一口价' },
-            { syz_name: '糖烤板栗黑...', syz_img: 'images/dishes/dish-12.jpg', syz_price: 8.5, syz_origin: 12, syz_tag: '一口价' },
-            { syz_name: '经典美式', syz_img: 'images/dishes/dish-09.jpg', syz_price: 4.22, syz_origin: 9 },
-            { syz_name: '手作黑糖波波', syz_img: 'images/dishes/dish-10.jpg', syz_price: 5.72, syz_origin: 12 }
-        ]
-    },
-    {
-        syz_name: '财福星铁板鸡架砂锅米线', syz_rating: '4.7', syz_label: '金鹏楼',
-        syz_pic: 'images/shops/shop-06.jpg', syz_dist: '距您831m',
-        syz_tags: [
-            { syz_text: '全店满20减5', syz_red: true },
-            { syz_text: '8分钟可取餐' },
-            { syz_text: '买过5次' }
-        ],
-        syz_goods: [
-            { syz_name: '铁板鸡架', syz_img: 'images/dishes/dish-07.jpg', syz_price: 12.0, syz_origin: 21.5, syz_tag: '一口价' },
-            { syz_name: '砂锅米线', syz_img: 'images/dishes/dish-01.jpg', syz_price: 9.9, syz_origin: 16, syz_tag: '一口价' },
-            { syz_name: '手抓饼', syz_img: 'images/dishes/dish-12.jpg', syz_price: 4.0, syz_origin: 8 },
-            { syz_name: '酸梅汤', syz_img: 'images/dishes/dish-09.jpg', syz_price: 3.5, syz_origin: 7 }
-        ]
-    }
-];
+// 自取商家数据（运行时从后端 /api/merchants 加载）
+let syz_zqShops = [];
 
 // 函数功能：渲染顶部爆品特惠的横向商品卡
 function syz_zqRenderDeals() {
-    document.getElementById('syz_zqDeals').innerHTML = syz_zqDeals.map(function (syz_deal) {
-        return '<a class="syz_zq-deal__item" href="detail.html?id=1">' +
+    const syz_box = document.getElementById('syz_zqDeals');
+    if (!syz_zqDeals.length) {
+        syz_box.innerHTML = '<div class="syz_empty">暂无自取商品</div>';
+        return;
+    }
+    syz_box.innerHTML = syz_zqDeals.map(function (syz_deal) {
+        const syz_origin = Number(syz_deal.syz_origin) > Number(syz_deal.syz_price)
+            ? '<s>¥' + syz_zqMoney(syz_deal.syz_origin) + '</s>'
+            : '';
+        return '<a class="syz_zq-deal__item" href="detail.html?id=' + syz_deal.syz_shopId + '">' +
             '<div class="syz_zq-deal__pic">' +
-            '<img src="' + syz_deal.syz_img + '" alt="' + syz_escape(syz_deal.syz_name) + '">' +
-            '<i class="syz_zq-deal__brand">品牌 ' + syz_escape(syz_deal.syz_brand) + '</i>' +
+            '<img src="' + syz_escape(syz_pic(syz_deal.syz_img)) + '" alt="' + syz_escape(syz_deal.syz_name) + '">' +
+            '<i class="syz_zq-deal__brand">' + syz_escape(syz_deal.syz_brand) + '</i>' +
             '<i class="syz_zq-deal__dist">' + syz_escape(syz_deal.syz_dist) + '</i>' +
             '<i class="syz_zq-deal__self">自取价</i>' +
             '</div>' +
             '<p class="syz_zq-deal__name">' + syz_escape(syz_deal.syz_name) + '</p>' +
-            '<div class="syz_zq-deal__price"><b>¥' + syz_zqMoney(syz_deal.syz_price) + '</b>' +
-            '<s>¥' + syz_zqMoney(syz_deal.syz_origin) + '</s></div>' +
+            '<div class="syz_zq-deal__price"><b>¥' + syz_zqMoney(syz_deal.syz_price) + '</b>' + syz_origin + '</div>' +
             '</a>';
     }).join('');
+}
+
+// 函数功能：从后端加载热销菜品，替换顶部爆品特惠卡片
+async function syz_zqLoadDeals() {
+    const syz_res = await syz_request('/dishes?status=on&sort=sales_desc&limit=6&withMerchant=1');
+    if (syz_res.code !== 0 || !Array.isArray(syz_res.data) || !syz_res.data.length) {
+        syz_zqDeals = [];
+        syz_zqRenderDeals();
+        return;
+    }
+    syz_zqDeals = syz_res.data.map(function (syz_dish) {
+        const syz_shop = syz_dish.syz_merchant || {};
+        return {
+            syz_shopId: syz_shop.id || syz_dish.merchant_id,
+            syz_img: syz_dish.image,
+            syz_brand: syz_shop.name || '自取商家',
+            syz_dist: '月售' + syz_dish.sales,
+            syz_name: syz_dish.name,
+            syz_price: syz_dish.price,
+            syz_origin: syz_dish.origin_price
+        };
+    });
+    syz_zqRenderDeals();
+    console.log('[自取] 已加载后台商品 ' + syz_zqDeals.length + ' 个');
 }
 
 // 函数功能：把价格格式化为不带多余 0 的文本
@@ -125,10 +92,52 @@ function syz_zqGoods(syz_good) {
     const syz_tag = syz_good.syz_tag ? '<i class="syz_zq-tile__tag">' + syz_escape(syz_good.syz_tag) + '</i>' : '';
     const syz_origin = syz_good.syz_originHide ? '' : '<s>¥' + syz_zqMoney(syz_good.syz_origin) + '</s>';
     return '<div class="syz_zq-tile">' +
-        '<img src="' + syz_good.syz_img + '" alt="' + syz_escape(syz_good.syz_name) + '">' +
+        '<img src="' + syz_escape(syz_pic(syz_good.syz_img)) + '" alt="' + syz_escape(syz_good.syz_name) + '">' +
         '<p>' + syz_tag + syz_escape(syz_good.syz_name) + '</p>' +
         '<div class="syz_zq-tile__price"><b>¥' + syz_zqMoney(syz_good.syz_price) + '</b>' + syz_origin + '</div>' +
         '</div>';
+}
+
+// 函数功能：从后端加载营业中的商家及其在售菜品，替换页面商家列表
+async function syz_zqLoadShops() {
+    const syz_box = document.getElementById('syz_zqShops');
+    syz_box.innerHTML = '<div class="syz_loading">正在加载自取商家</div>';
+    const syz_res = await syz_request('/merchants?status=open&limit=8&sort=monthly_sales_desc');
+    if (syz_res.code !== 0 || !Array.isArray(syz_res.data) || !syz_res.data.length) {
+        syz_box.innerHTML = '<div class="syz_empty">' + syz_escape(syz_res.message || '暂无自取商家') + '</div>';
+        return;
+    }
+    const syz_list = await Promise.all(syz_res.data.map(async function (syz_shop) {
+        const syz_dishRes = await syz_request('/merchants/' + syz_shop.id + '/dishes?status=on&limit=4&sort=sales_desc');
+        const syz_goods = (syz_dishRes.data || []).map(function (syz_dish) {
+            return {
+                syz_name: syz_dish.name,
+                syz_img: syz_dish.image,
+                syz_price: syz_dish.price,
+                syz_origin: syz_dish.origin_price,
+                syz_tag: Number(syz_dish.price) < Number(syz_dish.origin_price) ? '一口价' : ''
+            };
+        });
+        return {
+            syz_id: syz_shop.id,
+            syz_name: syz_shop.name,
+            syz_rating: syz_shop.rating,
+            syz_label: syz_shop.category,
+            syz_pic: syz_shop.banner,
+            syz_dist: '约' + syz_shop.delivery_time + '分钟',
+            syz_min_order: syz_shop.min_order,
+            syz_delivery_fee: syz_shop.delivery_fee,
+            syz_tags: [
+                { syz_text: '月售' + syz_shop.monthly_sales, syz_red: true },
+                { syz_text: '约' + syz_shop.delivery_time + '分钟可取餐' },
+                { syz_text: '配送¥' + syz_zqMoney(syz_shop.delivery_fee) }
+            ],
+            syz_goods: syz_goods
+        };
+    }));
+    syz_zqShops = syz_list;
+    syz_zqRenderShops();
+    console.log('[自取] 已加载后台商家 ' + syz_list.length + ' 家');
 }
 
 // 函数功能：渲染全部自取商家卡片（门店图 + 信息 + 商品 + 购物车按钮）
@@ -137,18 +146,22 @@ function syz_zqRenderShops() {
         const syz_tags = syz_shop.syz_tags.map(function (syz_tag) {
             return '<i class="syz_zq-tag' + (syz_tag.syz_red ? ' is_red' : '') + '">' + syz_escape(syz_tag.syz_text) + '</i>';
         }).join('');
-        return '<article class="syz_zq-shop">' +
+        const syz_goods = syz_shop.syz_goods.length
+            ? syz_shop.syz_goods.map(syz_zqGoods).join('')
+            : '<span class="syz_zq-shop__none">暂无在售商品</span>';
+        return '<article class="syz_zq-shop" data-id="' + syz_shop.syz_id + '" role="link" tabindex="0">' +
             '<div class="syz_zq-shop__left">' +
-            '<img class="syz_zq-shop__pic" src="' + syz_shop.syz_pic + '" alt="' + syz_escape(syz_shop.syz_name) + '">' +
+            '<img class="syz_zq-shop__pic" src="' + syz_escape(syz_pic(syz_shop.syz_pic)) + '" alt="' + syz_escape(syz_shop.syz_name) + '">' +
             '<i class="syz_zq-shop__good">自取好价</i>' +
             '<i class="syz_zq-shop__label">' + syz_escape(syz_shop.syz_label) + '</i>' +
             '</div>' +
             '<div class="syz_zq-shop__body">' +
             '<h3 class="syz_zq-shop__name">' + syz_escape(syz_shop.syz_name) + '</h3>' +
-            '<div class="syz_zq-shop__meta"><b>' + syz_shop.syz_rating + '分</b><span>0元起购</span><span>无明厨亮灶</span>' +
+            '<div class="syz_zq-shop__meta"><b>' + syz_escape(syz_shop.syz_rating) + '分</b><span>起送¥' + syz_zqMoney(syz_shop.syz_min_order) + '</span>' +
+            '<span>配送¥' + syz_zqMoney(syz_shop.syz_delivery_fee) + '</span>' +
             '<em>丨</em><span class="syz_zq-shop__dist">' + syz_escape(syz_shop.syz_dist) + '</span></div>' +
             '<div class="syz_zq-shop__tags">' + syz_tags + '</div>' +
-            '<div class="syz_zq-shop__goods">' + syz_shop.syz_goods.map(syz_zqGoods).join('') + '</div>' +
+            '<div class="syz_zq-shop__goods">' + syz_goods + '</div>' +
             '<button class="syz_zq-shop__cart" type="button" aria-label="购物车">' +
             '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">' +
             '<path d="M3.2 4.2h2.2l2.3 10.2h9.4l2-7.2H6.5"></path>' +
@@ -159,14 +172,27 @@ function syz_zqRenderShops() {
     }).join('');
 }
 
-// 函数功能：点击商家卡片内的购物车按钮时跳转购物车页
+// 函数功能：点击商家卡片跳转商家详情，点击购物车按钮跳转购物车
 document.getElementById('syz_zqShops').addEventListener('click', function (syz_event) {
     if (syz_event.target.closest('.syz_zq-shop__cart')) {
         location.href = 'cart.html';
+        return;
+    }
+    const syz_card = syz_event.target.closest('.syz_zq-shop');
+    if (syz_card && syz_card.dataset.id) {
+        location.href = 'detail.html?id=' + syz_card.dataset.id;
     }
 });
 
-syz_zqRenderDeals();
+// 函数功能：键盘回车或空格也能打开商家详情
+document.getElementById('syz_zqShops').addEventListener('keydown', function (syz_event) {
+    if ((syz_event.key === 'Enter' || syz_event.key === ' ') && syz_event.target.classList.contains('syz_zq-shop')) {
+        syz_event.preventDefault();
+        location.href = 'detail.html?id=' + syz_event.target.dataset.id;
+    }
+});
+
+syz_zqLoadDeals();
 syz_zqRenderCats();
-syz_zqRenderShops();
+syz_zqLoadShops();
 syz_renderTabbar('index');
